@@ -1,6 +1,9 @@
 # Compiled binaries & artifacts (reproducible with `./resume compile`)
+builds/**/*.pdf
 builds/*.pdf
+builds/**/*.png
 builds/*.png
+builds/**/*.svg
 builds/*.svg
 dist/
 
