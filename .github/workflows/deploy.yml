@@ -36,12 +36,12 @@ jobs:
       - name: Install Apple SF Pro Fonts
         run: |
           mkdir -p ~/.local/share/fonts/sf-pro
-          git clone --depth 1 https://github.com/sahibjotsw/SF-Pro-Display-Font.git /tmp/sf-pro
-          cp /tmp/sf-pro/*.otf ~/.local/share/fonts/sf-pro/ 2>/dev/null || true
-          cp /tmp/sf-pro/*.ttf ~/.local/share/fonts/sf-pro/ 2>/dev/null || true
+          git clone --depth 1 https://github.com/jnsgruk/sf-pro-fonts.git ~/.local/share/fonts/sf-pro
           fc-cache -f
 
       - name: Build Resumes and Site
+        env:
+          TYPST_FONT_PATHS: /home/runner/.local/share/fonts/sf-pro
         run: |
           chmod +x ./resume
           ./resume site
