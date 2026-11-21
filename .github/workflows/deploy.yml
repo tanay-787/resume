@@ -36,7 +36,7 @@ jobs:
       - name: Install Apple SF Pro Fonts
         run: |
           mkdir -p ~/.local/share/fonts/sf-pro
-          git clone --depth 1 https://github.com/jnsgruk/sf-pro-fonts.git ~/.local/share/fonts/sf-pro
+          git clone --depth 1 https://github.com/tanay-787/sf-pro-fonts.git ~/.local/share/fonts/sf-pro
           fc-cache -f
 
       - name: Build Resumes and Site
