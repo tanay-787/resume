@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""
+Resume Engine CLI
+Shared document management harness for Tanay and Infy.
+
+Usage:
+    ./resume list
+    ./resume compile <target>
+    ./resume preview <target>
+    ./resume new <target>
+"""
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+# Color helpers for terminal output
+RESET = "\033[0m"
+BOLD = "\033[1m"
+GREEN = "\033[32m"
+RED = "\033[31m"
+YELLOW = "\033[33m"
+CYAN = "\033[36m"
+GRAY = "\033[90m"
+
+def get_engine_root() -> Path:
+    # resume executable is at the root of resume-engine/
+    return Path(__file__).resolve().parent
+
+def check_typst():
+    res = shutil.which("typst")
+    if not res:
+        print(f"{RED}Error:{RESET} 'typst' executable not found in PATH.", file=sys.stderr)
+        print("Install via: brew install typst", file=sys.stderr)
+        sys.exit(1)
+
+def get_page_count(pdf_path: Path) -> int:
+    if not pdf_path.exists():
+        return 0
+    try:
+        with open(pdf_path, "rb") as f:
+            content = f.read()
+            # Count /Type /Page (excluding /Pages)
+            return len(re.findall(rb"/Type\s*/Page\b", content))
+    except Exception:
+        return 0
+
+def resolve_target_json(root: Path, target: str) -> Path:
+    # Strip extension if passed
+    name = target.replace(".json", "").replace(".pdf", "")
+    
+    # Priority 1: builds/<target>.json
+    p1 = root / "builds" / f"{name}.json"
+    if p1.exists():
+        return p1
+    
+    # Priority 2: data/<target>.json
+    p2 = root / "data" / f"{name}.json"
+    if p2.exists():
+        return p2
+        
+    # Priority 3: root / <target>.json
+    p3 = root / f"{name}.json"
+    if p3.exists():
+        return p3
+        
+    return p1  # return default destination even if missing
+
+# ==================== COMMANDS ====================
+
+def cmd_compile(args):
+    check_typst()
+    root = get_engine_root()
+    template = root / "templates" / "resume.typ"
+    
+    if not template.exists():
+        print(f"{RED}Error:{RESET} Template not found at {template}", file=sys.stderr)
+        sys.exit(1)
+        
+    targets = []
+    if args.target:
+        targets.append(args.target.replace(".json", "").replace(".pdf", ""))
+    else:
+        # Discover all targets in builds/ and data/
+        found = set()
+        for f in (root / "builds").glob("*.json"):
+            found.add(f.stem)
+        for f in (root / "data").glob("*.json"):
+            found.add(f.stem)
+        targets = sorted(list(found))
+        
+    if not targets:
+        print(f"{YELLOW}No resume targets found to compile.{RESET}")
+        print("Create one using: ./resume new <company>")
+        return
+
+    success_all = True
+    for target in targets:
+        json_path = resolve_target_json(root, target)
+        if not json_path.exists():
+            print(f"{RED}❌ Target JSON not found:{RESET} {json_path}")
+            success_all = False
+            continue
+            
+        out_pdf = root / "builds" / f"{target}.pdf"
+        out_png = root / "builds" / f"{target}.png"
+        out_pdf.parent.mkdir(parents=True, exist_ok=True)
+        
+        # Relative path for Typst root resolution
+        rel_json = "/" + str(json_path.relative_to(root)).replace("\\", "/")
+        
+        cmd = [
+            "typst",
+            "compile",
+            "--root", str(root),
+            "--input", f"data={rel_json}",
+            str(template),
+            str(out_pdf)
+        ]
+        
+        print(f"Compiling {BOLD}{target}{RESET} ({rel_json}) -> {out_pdf.name}...")
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        
+        if res.returncode != 0:
+            print(f"{RED}Typst Compilation Error:{RESET}\n{res.stderr}", file=sys.stderr)
+            success_all = False
+            continue
+            
+        # Also render PNG for instant image previews
+        cmd_png = [
+            "typst",
+            "compile",
+            "--root", str(root),
+            "--input", f"data={rel_json}",
+            str(template),
+            str(out_png)
+        ]
+        subprocess.run(cmd_png, capture_output=True, text=True)
+        
+        # Verify 1-page assertion
+        pages = get_page_count(out_pdf)
+        if pages == 1:
+            print(f"  {GREEN}✓ Strictly 1 Page A4{RESET} -> {out_pdf}")
+        elif pages == 0:
+            print(f"  {RED}❌ Error reading generated PDF{RESET}")
+            success_all = False
+        else:
+            print(f"  {RED}❌ PAGE OVERFLOW: Generated document has {pages} pages (must be strictly 1)!{RESET}")
+            success_all = False
+
+    if not success_all:
+        sys.exit(2)
+
+def cmd_preview(args):
+    root = get_engine_root()
+    target = args.target.replace(".json", "").replace(".pdf", "")
+    
+    # Always recompile first to ensure fresh view
+    cmd_compile(args)
+    
+    file_to_open = root / "builds" / f"{target}.png" if args.image else root / "builds" / f"{target}.pdf"
+    if not file_to_open.exists():
+        print(f"{RED}Error:{RESET} Could not find preview file {file_to_open}", file=sys.stderr)
+        sys.exit(1)
+        
+    print(f"Opening {CYAN}{file_to_open.name}{RESET} in default viewer...")
+    subprocess.run(["open", str(file_to_open)])
+
+def cmd_list(args):
+    root = get_engine_root()
+    builds_dir = root / "builds"
+    data_dir = root / "data"
+    
+    targets = set()
+    if builds_dir.exists():
+        for f in builds_dir.glob("*.json"):
+            targets.add(f.stem)
+    if data_dir.exists():
+        for f in data_dir.glob("*.json"):
+            targets.add(f.stem)
+            
+    if not targets:
+        print(f"{GRAY}No resumes found.{RESET} Create one via: {BOLD}./resume new <company>{RESET}")
+        return
+
+    print(f"\n{BOLD}{'TARGET':<20} {'PAGES':<15} {'PDF STATUS':<16} {'MODIFIED':<20}{RESET}")
+    print(f"{GRAY}{'-'*75}{RESET}")
+    
+    for target in sorted(targets):
+        pdf_path = builds_dir / f"{target}.pdf"
+        json_path = resolve_target_json(root, target)
+        
+        # Status & Page count
+        if pdf_path.exists():
+            pages = get_page_count(pdf_path)
+            if pages == 1:
+                page_str = f"{GREEN}1 Page ✓{RESET}"
+            else:
+                page_str = f"{RED}{pages} Pages ❌{RESET}"
+            mtime = datetime.fromtimestamp(pdf_path.stat().st_mtime).strftime("%b %d, %H:%M")
+            status = f"{GREEN}Compiled{RESET}"
+        else:
+            page_str = f"{GRAY}--{RESET}"
+            status = f"{YELLOW}Not Compiled{RESET}"
+            mtime = datetime.fromtimestamp(json_path.stat().st_mtime).strftime("%b %d, %H:%M") if json_path.exists() else "--"
+            
+        print(f"{BOLD}{target:<20}{RESET} {page_str:<24} {status:<25} {GRAY}{mtime:<20}{RESET}")
+    print()
+
+def cmd_new(args):
+    root = get_engine_root()
+    target = args.target.replace(".json", "").replace(".pdf", "")
+    dest = root / "builds" / f"{target}.json"
+    
+    if dest.exists() and not args.force:
+        print(f"{YELLOW}Warning:{RESET} {dest} already exists. Use --force to overwrite.")
+        return
+        
+    template_data = root / "data" / "tailored_sample.json"
+    if not template_data.exists():
+        template_data = root / "tailored_sample.json"
+        
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(template_data, dest)
+    print(f"{GREEN}✓ Created new resume target:{RESET} {dest}")
+    print(f"Now customize {dest} (or tell Infy to tailor it), then run:")
+    print(f"  {CYAN}./resume compile {target}{RESET}")
+
+def main():
+    parser = argparse.ArgumentParser(
+        prog="./resume",
+        description="Resume Engine CLI: Shared management harness for Typst resumes"
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    # list
+    sub_list = subparsers.add_parser("list", help="List all resume targets and page status")
+    sub_list.set_defaults(func=cmd_list)
+
+    # compile
+    sub_compile = subparsers.add_parser("compile", help="Compile resume(s) and assert strictly 1 page")
+    sub_compile.add_argument("target", nargs="?", help="Target resume name (e.g. stripe, sample)")
+    sub_compile.set_defaults(func=cmd_compile)
+
+    # preview
+    sub_preview = subparsers.add_parser("preview", help="Compile and open resume in macOS Preview")
+    sub_preview.add_argument("target", help="Target resume name to preview")
+    sub_preview.add_argument("--image", action="store_true", help="Open rendered PNG instead of PDF")
+    sub_preview.set_defaults(func=cmd_preview)
+
+    # new
+    sub_new = subparsers.add_parser("new", help="Scaffold a new resume target JSON")
+    sub_new.add_argument("target", help="New target name (e.g. stripe, uber)")
+    sub_new.add_argument("-f", "--force", action="store_true", help="Overwrite existing target JSON")
+    sub_new.set_defaults(func=cmd_new)
+
+    args = parser.parse_args()
+    args.func(args)
+
+if __name__ == "__main__":
+    main()

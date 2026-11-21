@@ -1,0 +1,137 @@
+personal:
+  name: "Tanay Gupte"
+  title: "React Native & Full Stack Engineer"
+  email: "tanaygupte22@gmail.com"
+  location: "Dombivli, India"
+  github: "https://github.com/tanay-787"
+  linkedin: "https://linkedin.com/in/tanay-gupte"
+  portfolio: "https://tanaycodes.vercel.app"
+  phone: ""
+
+experiences:
+  - id: "independent-dev"
+    role: "Independent Software Developer"
+    company: "Self-Employed"
+    location: "Remote"
+    start_date: "Aug 2024"
+    end_date: "Present"
+    tags: ["mobile", "fullstack", "react-native", "backend", "ai"]
+    bullets:
+      - text: "Engineered and shipped 4+ production-ready cross-platform mobile and web applications using React Native (Expo SDK 52-54), Next.js 15, and Node.js."
+        tags: ["mobile", "fullstack"]
+      - text: "Architected a high-throughput, crash-resilient background DAG pipeline processing 3,000+ screenshots at ~2 items/sec using Kotlin coroutines, ML Kit OCR, and SQLite FTS5."
+        tags: ["mobile", "systems", "react-native"]
+      - text: "Designed and deployed a full-stack healthcare PWA with GraphQL Yoga, Prisma, NeonDB Postgres, Auth0 authentication, and Haversine geofencing for shift tracking."
+        tags: ["fullstack", "backend", "web"]
+      - text: "Built voice-driven multimodal AI applications combining Google Gemini API, Ministral-3B via Azure AI Inference SDK, and native speech synthesis on-device."
+        tags: ["ai", "mobile"]
+
+projects:
+  - id: "refind"
+    name: "Refind"
+    link: "https://github.com/tanay-787/refind"
+    tech_stack: "React Native, Expo, Kotlin, ML Kit, SQLite FTS5, Zustand, HeroUI Native"
+    category: "Mobile & Systems"
+    tags: ["mobile", "react-native", "systems", "ocr", "search"]
+    summary: "100% on-device private recall search engine for screenshots using native OCR and dual-tokenized FTS5."
+    bullets:
+      - text: "Authored an in-tree Kotlin native module (expo-mlkit-ocr) with Expo JSI bindings and coroutines, running offline ML Kit models to index screenshots at ~2 imgs/sec with zero cloud dependency."
+        tags: ["mobile", "systems", "kotlin"]
+      - text: "Engineered a dual-leg SQLite FTS5 prefix and trigram tokenization engine with dynamic query-conditioned ranking, delivering instant sub-10ms full-text search as the user types."
+        tags: ["search", "sqlite", "backend"]
+      - text: "Architected a durable background DAG pipeline (JobJournal) with SQLite lease-locking and Android Foreground Service sync, preventing Doze termination and guaranteeing crash resilience."
+        tags: ["systems", "android", "architecture"]
+      - text: "Crafted an edge-to-edge Material You interface featuring fluid gesture interactions (pinch/zoom, pan, swipe-to-dismiss) using HeroUI Native and Zustand."
+        tags: ["frontend", "mobile", "ui"]
+
+  - id: "voice-query"
+    name: "Voice Query"
+    link: "https://tanaycodes.vercel.app/voice-query"
+    tech_stack: "React Native, Expo, Azure AI, Google Gemini, SQLite, HeroUI Native"
+    category: "Mobile & AI"
+    tags: ["mobile", "ai", "react-native", "fullstack"]
+    summary: "Voice-first mobile platform for conversational document intelligence and contextual Q&A."
+    bullets:
+      - text: "Built a conversational document intelligence mobile app integrating Google Gemini API for structural PDF ingestion and Ministral-3B via Azure AI Inference SDK for contextual Q&A."
+        tags: ["ai", "mobile"]
+      - text: "Implemented real-time bi-directional voice interfaces utilizing native Expo Speech API for speech-to-text input and natural text-to-speech voice synthesis."
+        tags: ["mobile", "voice"]
+      - text: "Developed an on-device document ingestion engine with URL-to-Markdown normalization and persistent message history using expo-sqlite."
+        tags: ["systems", "sqlite"]
+
+  - id: "care-pin"
+    name: "CarePin"
+    link: "https://tanaycodes.vercel.app/care-pin"
+    tech_stack: "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist (PWA)"
+    category: "Full Stack Web"
+    tags: ["fullstack", "backend", "web", "pwa"]
+    summary: "Healthcare worker shift tracking PWA with geofenced clock-in/out and role-based access."
+    bullets:
+      - text: "Engineered a role-based healthcare shift management PWA with Next.js 15 App Router, Ant Design v5, and Serwist service workers for offline-capable shift workflows."
+        tags: ["fullstack", "frontend", "web"]
+      - text: "Constructed a type-safe GraphQL Yoga API backed by Prisma ORM and serverless NeonDB PostgreSQL, integrating Auth0 RBAC for secure manager and care worker segregation."
+        tags: ["backend", "graphql", "database"]
+      - text: "Implemented GPS-based attendance verification using the Haversine formula and interactive Leaflet map perimeters for automated shift geofencing."
+        tags: ["frontend", "geospatial"]
+
+  - id: "cleat-central"
+    name: "CleatCentral"
+    link: "https://github.com/tanay-787/cleat-central"
+    tech_stack: "React, Node.js, Express, MongoDB, JWT, Tailwind CSS"
+    category: "Full Stack Web"
+    tags: ["fullstack", "ecommerce", "backend", "web"]
+    summary: "E-commerce platform for specialized athletic footwear with filtered catalog and cart state."
+    bullets:
+      - text: "Developed an e-commerce platform with React frontend and Node.js/Express REST APIs, handling product filtering across shoe attributes and cart state persistence."
+        tags: ["fullstack", "backend"]
+      - text: "Implemented secure user authentication with JWT stored in HttpOnly cookies, password hashing, and custom middleware for error handling and compression."
+        tags: ["backend", "auth"]
+
+  - id: "qpas"
+    name: "QPAS (Question Paper Archive System)"
+    link: "https://qpas.vercel.app/"
+    tech_stack: "React, Node.js, MongoDB, Express, Cloudinary"
+    category: "Full Stack Web"
+    tags: ["fullstack", "web", "archive"]
+    summary: "Role-based institutional examination repository serving faculty and students."
+    bullets:
+      - text: "Built a centralized digital archive web application with granular role-based access control for students, educators, and institutional administrators."
+        tags: ["web", "fullstack"]
+      - text: "Integrated multi-format document upload (PDF/DOCX) with Cloudinary storage, advanced faceted search, and institutional privacy controls."
+        tags: ["backend", "search"]
+
+education:
+  - degree: "Bachelor of Science in Information Technology"
+    institution: "Royal College, Dombivli"
+    graduation_year: "Aug 2022 -- Apr 2025"
+    details: "Affiliated with University of Mumbai"
+  - degree: "Full Stack Web & Mobile Development Program"
+    institution: "UpGrad India"
+    graduation_year: "Feb 2024 -- Oct 2024"
+    details: "Intensive 9-month professional certification"
+
+achievements:
+  - title: "Winner, Frontend UI Development Hackathon"
+    organization: "UpGrad India"
+    date: "Sep 2024"
+    description: "Built top-ranked responsive application evaluated on accessibility, UX architecture, and state performance."
+
+skills:
+  - category: "Mobile Development"
+    items: ["React Native", "Expo (SDK 52-54)", "EAS Build/Submit", "Kotlin (Expo Modules / JSI)", "Android Studio", "Metro"]
+    tags: ["mobile"]
+  - category: "Frontend & Web"
+    items: ["React", "Next.js 15", "TypeScript", "JavaScript (ESNext)", "Tailwind CSS", "HeroUI Native", "Ant Design"]
+    tags: ["frontend", "web"]
+  - category: "Backend & APIs"
+    items: ["Node.js", "Express", "GraphQL Yoga", "RESTful APIs", "Prisma ORM", "Drizzle"]
+    tags: ["backend"]
+  - category: "Databases & Storage"
+    items: ["SQLite (FTS5)", "NeonDB (PostgreSQL)", "MongoDB", "Supabase", "Firebase"]
+    tags: ["database"]
+  - category: "AI & ML Integration"
+    items: ["Google Gemini API", "Azure AI Inference SDK", "Ministral-3B", "Google ML Kit OCR"]
+    tags: ["ai"]
+  - category: "Auth, DevOps & Tools"
+    items: ["Auth0", "JWT (HttpOnly)", "Git", "GitHub Actions", "Release Please", "Vercel", "Docker Basics"]
+    tags: ["devops", "tools"]

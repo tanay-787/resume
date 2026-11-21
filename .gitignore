@@ -1,0 +1,22 @@
+# Compiled binaries & artifacts (reproducible with `./resume compile`)
+builds/*.pdf
+builds/*.png
+builds/*.svg
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*~
