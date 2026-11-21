@@ -1,0 +1,99 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "Software Developer | Product-Focused",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Independently took 5+ products from identifying a problem through product definition, design, development, iteration, and launch, with 3 applications shipped.",
+        "Built and iterated on AI-driven products including Refind and Voice Query, making product and technical tradeoffs around usability, privacy, latency, and mobile constraints.",
+        "Designed a healthcare workflow product around shift tracking, role-based access, real-time location, and geofencing, translating operational requirements into product workflows.",
+        "Worked across product design and engineering, independently defining user flows, evaluating implementation approaches, and shipping production-ready applications."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Refind",
+      "link": "https://github.com/tanay-787/refind",
+      "tech_stack": "React Native, Expo, ML-Kit OCR, SQLite, Zustand",
+      "bullets": [
+        "Identified a gap in screenshot discovery and defined a search experience around how users naturally remember content, rather than filenames or dates.",
+        "Explored and evaluated multiple retrieval approaches, ultimately choosing on-device OCR + fuzzy text search to balance search quality, privacy, and mobile performance.",
+        "Designed and shipped the indexing and retrieval experience, processing 3,000+ screenshots at ~1 job/sec while keeping user data entirely on-device."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/voice-query",
+      "tech_stack": "React Native, Expo, Azure AI, SQLite",
+      "bullets": [
+        "Identified an opportunity to make document Q&A more natural and designed a voice-first interaction for asking questions and receiving conversational answers.",
+        "Designed the end-to-end product flow across voice input, document retrieval, AI-generated responses, and spoken output.",
+        "Evaluated multiple AI models and providers against response quality, latency, and mobile constraints before integrating the final experience."
+      ]
+    },
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB, Auth0, Serwist, Leaflet",
+      "bullets": [
+        "Designed and developed a healthcare shift-tracking product around role-based workflows, staff location, and geofencing for field operations.",
+        "Translated operational requirements into role-specific workflows for managers and care workers and implemented them as a full-stack PWA.",
+        "Built interactive location and geofence workflows to support staff visualization and configurable operational boundaries."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 -- Apr 2025"
+    },
+    {
+      "degree": "Full Stack Development Bootcamp",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 -- Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "Upgrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Product & Development",
+      "items": ["Product Design", "React Native", "React", "Next.js", "TypeScript", "Node.js"]
+    },
+    {
+      "category": "AI / ML",
+      "items": ["Azure AI", "Google Gemini", "MLKit OCR"]
+    },
+    {
+      "category": "Data",
+      "items": ["SQLite", "PostgreSQL", "MongoDB", "Prisma", "Drizzle"]
+    },
+    {
+      "category": "Backend & Infrastructure",
+      "items": ["GraphQL", "REST APIs", "Auth0", "Firebase", "Vercel", "GitHub Actions"]
+    },
+    {
+      "category": "AI DevTools",
+      "items": ["Antigravity CLI", "GH Copilot CLI", "Google Stitch", "Claude Code"]
+    }
+  ]
+}

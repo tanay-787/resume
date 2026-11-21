@@ -3,11 +3,13 @@
 Resume Engine CLI
 Shared document management harness for Tanay and Infy.
 
-Usage:
-    ./resume list
-    ./resume compile <target>
-    ./resume preview <target>
-    ./resume new <target>
+Supports:
+  - Role baselines:   ./resume compile product        -> builds/product.pdf
+  - Company targets:  ./resume compile mobile/stripe  -> builds/mobile/stripe.pdf
+  - Full build:       ./resume compile                (compiles all targets)
+  - Site generation:  ./resume site                   (prepares dist/ for GitHub Pages)
+  - Status Dashboard: ./resume list
+  - Preview:          ./resume preview mobile/stripe
 """
 
 import argparse
@@ -19,7 +21,6 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-# Color helpers for terminal output
 RESET = "\033[0m"
 BOLD = "\033[1m"
 GREEN = "\033[32m"
@@ -29,7 +30,6 @@ CYAN = "\033[36m"
 GRAY = "\033[90m"
 
 def get_engine_root() -> Path:
-    # resume executable is at the root of resume-engine/
     return Path(__file__).resolve().parent
 
 def check_typst():
@@ -45,31 +45,49 @@ def get_page_count(pdf_path: Path) -> int:
     try:
         with open(pdf_path, "rb") as f:
             content = f.read()
-            # Count /Type /Page (excluding /Pages)
             return len(re.findall(rb"/Type\s*/Page\b", content))
     except Exception:
         return 0
 
+def normalize_target(target: str) -> str:
+    t = target.strip("/").replace(".json", "").replace(".pdf", "")
+    return t
+
 def resolve_target_json(root: Path, target: str) -> Path:
-    # Strip extension if passed
-    name = target.replace(".json", "").replace(".pdf", "")
+    norm = normalize_target(target)
     
-    # Priority 1: builds/<target>.json
-    p1 = root / "builds" / f"{name}.json"
+    # 1. builds/<target>.json (supports nested e.g. builds/mobile/stripe.json)
+    p1 = root / "builds" / f"{norm}.json"
     if p1.exists():
         return p1
-    
-    # Priority 2: data/<target>.json
-    p2 = root / "data" / f"{name}.json"
+        
+    # 2. data/<target>.json
+    p2 = root / "data" / f"{norm}.json"
     if p2.exists():
         return p2
         
-    # Priority 3: root / <target>.json
-    p3 = root / f"{name}.json"
-    if p3.exists():
-        return p3
+    # 3. Special alias: sample -> data/tailored_sample.json
+    if norm == "sample":
+        return root / "data" / "tailored_sample.json"
         
-    return p1  # return default destination even if missing
+    return p1
+
+def discover_all_targets(root: Path) -> list[str]:
+    builds_dir = root / "builds"
+    data_dir = root / "data"
+    targets = set()
+    
+    if builds_dir.exists():
+        for f in builds_dir.rglob("*.json"):
+            rel = f.relative_to(builds_dir)
+            targets.add(str(rel.with_suffix("")).replace("\\", "/"))
+            
+    if data_dir.exists():
+        for f in data_dir.glob("*.json"):
+            if f.stem != "tailored_sample":
+                targets.add(f.stem)
+                
+    return sorted(list(targets))
 
 # ==================== COMMANDS ====================
 
@@ -82,22 +100,16 @@ def cmd_compile(args):
         print(f"{RED}Error:{RESET} Template not found at {template}", file=sys.stderr)
         sys.exit(1)
         
-    targets = []
-    if args.target:
-        targets.append(args.target.replace(".json", "").replace(".pdf", ""))
+    target_arg = getattr(args, "target", None)
+    if target_arg:
+        targets = [normalize_target(target_arg)]
     else:
-        # Discover all targets in builds/ and data/
-        found = set()
-        for f in (root / "builds").glob("*.json"):
-            found.add(f.stem)
-        for f in (root / "data").glob("*.json"):
-            found.add(f.stem)
-        targets = sorted(list(found))
+        targets = discover_all_targets(root)
         
     if not targets:
         print(f"{YELLOW}No resume targets found to compile.{RESET}")
-        print("Create one using: ./resume new <company>")
-        return
+        print("Create one using: ./resume new <role>/<company> or ./resume new <role>")
+        return True
 
     success_all = True
     for target in targets:
@@ -111,7 +123,6 @@ def cmd_compile(args):
         out_png = root / "builds" / f"{target}.png"
         out_pdf.parent.mkdir(parents=True, exist_ok=True)
         
-        # Relative path for Typst root resolution
         rel_json = "/" + str(json_path.relative_to(root)).replace("\\", "/")
         
         cmd = [
@@ -123,15 +134,15 @@ def cmd_compile(args):
             str(out_pdf)
         ]
         
-        print(f"Compiling {BOLD}{target}{RESET} ({rel_json}) -> {out_pdf.name}...")
+        print(f"Compiling {BOLD}{target}{RESET} ({rel_json}) -> {out_pdf.relative_to(root)}...")
         res = subprocess.run(cmd, capture_output=True, text=True)
         
         if res.returncode != 0:
-            print(f"{RED}Typst Compilation Error:{RESET}\n{res.stderr}", file=sys.stderr)
+            print(f"{RED}Typst Error:{RESET}\n{res.stderr}", file=sys.stderr)
             success_all = False
             continue
             
-        # Also render PNG for instant image previews
+        # Also render PNG
         cmd_png = [
             "typst",
             "compile",
@@ -142,66 +153,56 @@ def cmd_compile(args):
         ]
         subprocess.run(cmd_png, capture_output=True, text=True)
         
-        # Verify 1-page assertion
         pages = get_page_count(out_pdf)
         if pages == 1:
-            print(f"  {GREEN}✓ Strictly 1 Page A4{RESET} -> {out_pdf}")
+            print(f"  {GREEN}✓ 1 Page A4{RESET} -> {out_pdf.relative_to(root)}")
         elif pages == 0:
             print(f"  {RED}❌ Error reading generated PDF{RESET}")
             success_all = False
         else:
-            print(f"  {RED}❌ PAGE OVERFLOW: Generated document has {pages} pages (must be strictly 1)!{RESET}")
+            print(f"  {RED}❌ PAGE OVERFLOW: {pages} pages (must be strictly 1)!{RESET}")
             success_all = False
 
     if not success_all:
-        sys.exit(2)
+        if getattr(args, "exit_on_error", True):
+            sys.exit(2)
+        return False
+    return True
 
 def cmd_preview(args):
     root = get_engine_root()
-    target = args.target.replace(".json", "").replace(".pdf", "")
+    target = normalize_target(args.target)
     
-    # Always recompile first to ensure fresh view
+    # Recompile first
     cmd_compile(args)
     
     file_to_open = root / "builds" / f"{target}.png" if args.image else root / "builds" / f"{target}.pdf"
     if not file_to_open.exists():
-        print(f"{RED}Error:{RESET} Could not find preview file {file_to_open}", file=sys.stderr)
+        print(f"{RED}Error:{RESET} Could not find {file_to_open}", file=sys.stderr)
         sys.exit(1)
         
-    print(f"Opening {CYAN}{file_to_open.name}{RESET} in default viewer...")
+    print(f"Opening {CYAN}{file_to_open.relative_to(root)}{RESET} in default viewer...")
     subprocess.run(["open", str(file_to_open)])
 
 def cmd_list(args):
     root = get_engine_root()
     builds_dir = root / "builds"
-    data_dir = root / "data"
-    
-    targets = set()
-    if builds_dir.exists():
-        for f in builds_dir.glob("*.json"):
-            targets.add(f.stem)
-    if data_dir.exists():
-        for f in data_dir.glob("*.json"):
-            targets.add(f.stem)
+    targets = discover_all_targets(root)
             
     if not targets:
-        print(f"{GRAY}No resumes found.{RESET} Create one via: {BOLD}./resume new <company>{RESET}")
+        print(f"{GRAY}No resumes found.{RESET} Create one via: {BOLD}./resume new <role>/<company>{RESET}")
         return
 
-    print(f"\n{BOLD}{'TARGET':<20} {'PAGES':<15} {'PDF STATUS':<16} {'MODIFIED':<20}{RESET}")
-    print(f"{GRAY}{'-'*75}{RESET}")
+    print(f"\n{BOLD}{'TARGET (ROUTE)':<30} {'PAGES':<15} {'PDF STATUS':<16} {'MODIFIED':<20}{RESET}")
+    print(f"{GRAY}{'-'*85}{RESET}")
     
-    for target in sorted(targets):
+    for target in targets:
         pdf_path = builds_dir / f"{target}.pdf"
         json_path = resolve_target_json(root, target)
         
-        # Status & Page count
         if pdf_path.exists():
             pages = get_page_count(pdf_path)
-            if pages == 1:
-                page_str = f"{GREEN}1 Page ✓{RESET}"
-            else:
-                page_str = f"{RED}{pages} Pages ❌{RESET}"
+            page_str = f"{GREEN}1 Page ✓{RESET}" if pages == 1 else f"{RED}{pages} Pages ❌{RESET}"
             mtime = datetime.fromtimestamp(pdf_path.stat().st_mtime).strftime("%b %d, %H:%M")
             status = f"{GREEN}Compiled{RESET}"
         else:
@@ -209,12 +210,12 @@ def cmd_list(args):
             status = f"{YELLOW}Not Compiled{RESET}"
             mtime = datetime.fromtimestamp(json_path.stat().st_mtime).strftime("%b %d, %H:%M") if json_path.exists() else "--"
             
-        print(f"{BOLD}{target:<20}{RESET} {page_str:<24} {status:<25} {GRAY}{mtime:<20}{RESET}")
+        print(f"{BOLD}{target:<30}{RESET} {page_str:<24} {status:<25} {GRAY}{mtime:<20}{RESET}")
     print()
 
 def cmd_new(args):
     root = get_engine_root()
-    target = args.target.replace(".json", "").replace(".pdf", "")
+    target = normalize_target(args.target)
     dest = root / "builds" / f"{target}.json"
     
     if dest.exists() and not args.force:
@@ -222,14 +223,229 @@ def cmd_new(args):
         return
         
     template_data = root / "data" / "tailored_sample.json"
-    if not template_data.exists():
-        template_data = root / "tailored_sample.json"
-        
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(template_data, dest)
-    print(f"{GREEN}✓ Created new resume target:{RESET} {dest}")
-    print(f"Now customize {dest} (or tell Infy to tailor it), then run:")
-    print(f"  {CYAN}./resume compile {target}{RESET}")
+    print(f"{GREEN}✓ Created new resume target:{RESET} {dest.relative_to(root)}")
+    print(f"  URL route will be: {CYAN}/resume/{target}.pdf{RESET}")
+    print(f"  Compile with:      {CYAN}./resume compile {target}{RESET}")
+
+def cmd_site(args):
+    """Generate dist/ directory for GitHub Pages deployment"""
+    root = get_engine_root()
+    dist_dir = root / "dist"
+    builds_dir = root / "builds"
+    
+    # 1. Compile all targets
+    print(f"{BOLD}Building all resumes for GitHub Pages...{RESET}")
+    setattr(args, "target", None)
+    setattr(args, "exit_on_error", True)
+    cmd_compile(args)
+    
+    # 2. Reset dist/
+    if dist_dir.exists():
+        shutil.rmtree(dist_dir)
+    dist_dir.mkdir(parents=True, exist_ok=True)
+    
+    # 3. Copy all PDFs and PNGs
+    targets = discover_all_targets(root)
+    roles = []
+    companies = []
+    
+    for t in targets:
+        src_pdf = builds_dir / f"{t}.pdf"
+        src_png = builds_dir / f"{t}.png"
+        dest_pdf = dist_dir / f"{t}.pdf"
+        dest_png = dist_dir / f"{t}.png"
+        
+        if src_pdf.exists():
+            dest_pdf.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(src_pdf, dest_pdf)
+        if src_png.exists():
+            dest_png.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(src_png, dest_png)
+            
+        if "/" in t:
+            parts = t.split("/", 1)
+            companies.append({"role": parts[0], "company": parts[1], "route": t})
+        else:
+            roles.append({"role": t, "route": t})
+            
+    # Default: if product.pdf exists, copy as resume.pdf at root
+    if (dist_dir / "product.pdf").exists():
+        shutil.copy(dist_dir / "product.pdf", dist_dir / "resume.pdf")
+    elif roles:
+        shutil.copy(dist_dir / f"{roles[0]['role']}.pdf", dist_dir / "resume.pdf")
+
+    # 4. Generate clean Apple-aesthetic index.html
+    html_content = generate_landing_html(roles, companies)
+    with open(dist_dir / "index.html", "w") as f:
+        f.write(html_content)
+        
+    # Add .nojekyll so GitHub Pages doesn't ignore anything
+    (dist_dir / ".nojekyll").touch()
+    
+    print(f"\n{GREEN}✓ Site successfully generated in dist/{RESET}")
+    print(f"  Total targets packaged: {len(targets)}")
+    print(f"  Canonical resume:       dist/resume.pdf")
+    print(f"  Directory index:        dist/index.html")
+
+def generate_landing_html(roles: list, companies: list) -> str:
+    role_links = ""
+    for r in roles:
+        role_name = r['role'].capitalize()
+        role_links += f"""
+        <a href="{r['route']}.pdf" class="card" target="_blank">
+          <div class="card-title">{role_name}</div>
+          <div class="card-meta">/{r['route']}.pdf</div>
+        </a>"""
+        
+    company_links = ""
+    if companies:
+        for c in companies:
+            c_name = c['company'].capitalize()
+            r_name = c['role'].capitalize()
+            company_links += f"""
+            <a href="{c['route']}.pdf" class="card card-subtle" target="_blank">
+              <div class="card-title">{c_name} <span class="badge">{r_name}</span></div>
+              <div class="card-meta">/{c['route']}.pdf</div>
+            </a>"""
+            
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanay Gupte — Resumes</title>
+  <style>
+    :root {{
+      --bg: #FAFAFC;
+      --card-bg: #FFFFFF;
+      --text: #1D1D1F;
+      --muted: #86868B;
+      --accent: #4F0F0F;
+      --link: #0071E3;
+      --border: rgba(0, 0, 0, 0.08);
+    }}
+    @media (prefers-color-scheme: dark) {{
+      :root {{
+        --bg: #000000;
+        --card-bg: #1C1C1E;
+        --text: #F5F5F7;
+        --muted: #86868B;
+        --accent: #E5A4A4;
+        --link: #2997FF;
+        --border: rgba(255, 255, 255, 0.12);
+      }}
+    }}
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    body {{
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      min-height: 100vh;
+    }}
+    .container {{
+      width: 100%;
+      max-width: 640px;
+    }}
+    header {{
+      margin-bottom: 2.5rem;
+    }}
+    h1 {{
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }}
+    p.subtitle {{
+      color: var(--muted);
+      font-size: 1.05rem;
+    }}
+    .section-label {{
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 2rem 0 0.75rem 0;
+    }}
+    .grid {{
+      display: grid;
+      gap: 0.75rem;
+    }}
+    .card {{
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+    }}
+    .card:hover {{
+      border-color: var(--link);
+      transform: translateY(-1px);
+    }}
+    .card-title {{
+      font-weight: 600;
+      font-size: 1.05rem;
+    }}
+    .card-meta {{
+      font-size: 0.85rem;
+      color: var(--link);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }}
+    .badge {{
+      font-size: 0.75rem;
+      background: var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+      margin-left: 6px;
+    }}
+    footer {{
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }}
+    footer a {{ color: var(--link); text-decoration: none; }}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tanay Gupte</h1>
+      <p class="subtitle">Software Developer · Product-Focused</p>
+    </header>
+
+    <div class="section-label">Role Profiles</div>
+    <div class="grid">
+      {role_links}
+    </div>
+
+    {f'''<div class="section-label">Company Tailored</div>
+    <div class="grid">
+      {company_links}
+    </div>''' if company_links else ''}
+
+    <footer>
+      <div>Generated with Typst & SF Pro</div>
+      <div><a href="https://github.com/tanay-787" target="_blank">GitHub</a> · <a href="https://tanaycodes.vercel.app" target="_blank">Portfolio</a></div>
+    </footer>
+  </div>
+</body>
+</html>
+"""
 
 def main():
     parser = argparse.ArgumentParser(
@@ -239,25 +455,29 @@ def main():
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     # list
-    sub_list = subparsers.add_parser("list", help="List all resume targets and page status")
+    sub_list = subparsers.add_parser("list", help="List all resume routes and page status")
     sub_list.set_defaults(func=cmd_list)
 
     # compile
     sub_compile = subparsers.add_parser("compile", help="Compile resume(s) and assert strictly 1 page")
-    sub_compile.add_argument("target", nargs="?", help="Target resume name (e.g. stripe, sample)")
+    sub_compile.add_argument("target", nargs="?", help="Target resume route (e.g. product, mobile/stripe)")
     sub_compile.set_defaults(func=cmd_compile)
 
     # preview
     sub_preview = subparsers.add_parser("preview", help="Compile and open resume in macOS Preview")
-    sub_preview.add_argument("target", help="Target resume name to preview")
+    sub_preview.add_argument("target", help="Target resume route to preview")
     sub_preview.add_argument("--image", action="store_true", help="Open rendered PNG instead of PDF")
     sub_preview.set_defaults(func=cmd_preview)
 
     # new
-    sub_new = subparsers.add_parser("new", help="Scaffold a new resume target JSON")
-    sub_new.add_argument("target", help="New target name (e.g. stripe, uber)")
+    sub_new = subparsers.add_parser("new", help="Scaffold a new resume route JSON")
+    sub_new.add_argument("target", help="Route name (e.g. product, frontend, mobile/stripe)")
     sub_new.add_argument("-f", "--force", action="store_true", help="Overwrite existing target JSON")
     sub_new.set_defaults(func=cmd_new)
+
+    # site
+    sub_site = subparsers.add_parser("site", help="Build self-contained dist/ folder for GitHub Pages")
+    sub_site.set_defaults(func=cmd_site)
 
     args = parser.parse_args()
     args.func(args)
