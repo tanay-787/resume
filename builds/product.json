@@ -16,10 +16,10 @@
       "start_date": "Aug 2024",
       "end_date": "Present",
       "bullets": [
-        "Independently took 5+ products from identifying a problem through product definition, design, development, iteration, and launch, with 3 applications shipped.",
-        "Built and iterated on AI-driven products including Refind and Voice Query, making product and technical tradeoffs around usability, privacy, latency, and mobile constraints.",
-        "Designed a healthcare workflow product around shift tracking, role-based access, real-time location, and geofencing, translating operational requirements into product workflows.",
-        "Worked across product design and engineering, independently defining user flows, evaluating implementation approaches, and shipping production-ready applications."
+        "Independently took 5+ products from problem discovery through product definition, UX design, engineering, and launch, with 3 applications shipped to production.",
+        "Built and iterated on AI-driven mobile products including Refind and Voice Query, making product and technical tradeoffs around on-device latency, privacy, and UX.",
+        "Architected a full-stack healthcare workflow product (CarePin) with role-based permissions, automated geofencing, and offline PWA synchronization.",
+        "Worked across full-stack systems and mobile UI, translating fuzzy operational needs into intuitive workflows and shipping production-ready applications."
       ]
     }
   ],
@@ -29,9 +29,9 @@
       "link": "https://github.com/tanay-787/refind",
       "tech_stack": "React Native, Expo, ML-Kit OCR, SQLite, Zustand",
       "bullets": [
-        "Identified a gap in screenshot discovery and defined a search experience around how users naturally remember content, rather than filenames or dates.",
-        "Explored and evaluated multiple retrieval approaches, ultimately choosing on-device OCR + fuzzy text search to balance search quality, privacy, and mobile performance.",
-        "Designed and shipped the indexing and retrieval experience, processing 3,000+ screenshots at ~1 job/sec while keeping user data entirely on-device."
+        "Identified a user friction point in screenshot retrieval and defined an on-device recall experience matching natural human memory over filenames or dates.",
+        "Evaluated multiple search architectures, selecting an offline Kotlin OCR engine with SQLite FTS5 trigram tokenization to balance speed, privacy, and battery drain.",
+        "Shipped the complete end-to-end product with gesture-driven Material You UX, processing 3,000+ screenshots at ~1 job/sec with zero cloud dependency."
       ]
     },
     {
@@ -39,9 +39,9 @@
       "link": "https://tanaycodes.vercel.app/voice-query",
       "tech_stack": "React Native, Expo, Azure AI, SQLite",
       "bullets": [
-        "Identified an opportunity to make document Q&A more natural and designed a voice-first interaction for asking questions and receiving conversational answers.",
-        "Designed the end-to-end product flow across voice input, document retrieval, AI-generated responses, and spoken output.",
-        "Evaluated multiple AI models and providers against response quality, latency, and mobile constraints before integrating the final experience."
+        "Designed a voice-first conversational interaction enabling natural language querying and synthesis over complex unstructured documents.",
+        "Architected a hybrid AI pipeline evaluating Ministral-3B and Google Gemini API for summarization accuracy, latency, and context retention.",
+        "Implemented bi-directional speech interfaces with native Expo Speech STT/TTS and persistent conversation storage via expo-sqlite."
       ]
     },
     {
@@ -49,9 +49,9 @@
       "link": "https://tanaycodes.vercel.app/care-pin",
       "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB, Auth0, Serwist, Leaflet",
       "bullets": [
-        "Designed and developed a healthcare shift-tracking product around role-based workflows, staff location, and geofencing for field operations.",
-        "Translated operational requirements into role-specific workflows for managers and care workers and implemented them as a full-stack PWA.",
-        "Built interactive location and geofence workflows to support staff visualization and configurable operational boundaries."
+        "Designed and developed an offline-capable shift management PWA tailored for healthcare workers and managers to streamline attendance.",
+        "Constructed a type-safe GraphQL Yoga backend with Prisma ORM and NeonDB Postgres, implementing Auth0 role-based access controls.",
+        "Implemented automated GPS attendance verification utilizing Haversine distance geofencing and interactive Leaflet map boundaries."
       ]
     }
   ],
@@ -77,7 +77,7 @@
   "skills": [
     {
       "category": "Product & Development",
-      "items": ["Product Design", "React Native", "React", "Next.js", "TypeScript", "Node.js"]
+      "items": ["Product Design", "React Native", "React", "Next.js 15", "TypeScript", "Node.js"]
     },
     {
       "category": "AI / ML",
@@ -89,11 +89,11 @@
     },
     {
       "category": "Backend & Infrastructure",
-      "items": ["GraphQL", "REST APIs", "Auth0", "Firebase", "Vercel", "GitHub Actions"]
+      "items": ["GraphQL Yoga", "REST APIs", "Auth0", "Firebase", "Vercel", "GitHub Actions"]
     },
     {
       "category": "AI DevTools",
-      "items": ["Antigravity CLI", "GH Copilot CLI", "Google Stitch", "Claude Code"]
+      "items": ["Antigravity CLI", "GH Copilot CLI", "Claude Code"]
     }
   ]
 }
