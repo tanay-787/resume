@@ -47,14 +47,14 @@ projects:
   - id: "voice-query"
     name: "Voice Query"
     link: "https://tanaycodes.vercel.app/voice-query"
-    tech_stack: "React Native, Expo, Azure AI, Google Gemini, SQLite, HeroUI Native"
+    tech_stack: "React Native, Expo, Pipecat, FastAPI, Azure AI Foundry, Azure Speech, Cosmos DB, SQLite"
     category: "Mobile & AI"
     tags: ["mobile", "ai", "react-native", "fullstack"]
     summary: "Voice-first mobile platform for conversational document intelligence and contextual Q&A."
     bullets:
-      - text: "Built a conversational document intelligence mobile app integrating Google Gemini API for structural PDF ingestion and Ministral-3B via Azure AI Inference SDK for contextual Q&A."
+      - text: "Built a conversational document intelligence app with a Pipecat and FastAPI voice pipeline, Azure AI Foundry-powered document Q&A, and Cosmos DB-backed document context."
         tags: ["ai", "mobile"]
-      - text: "Implemented real-time bi-directional voice interfaces utilizing native Expo Speech API for speech-to-text input and natural text-to-speech voice synthesis."
+      - text: "Implemented real-time bidirectional voice over WebSockets, using Azure Speech for transcription and speech synthesis with a native Expo client."
         tags: ["mobile", "voice"]
       - text: "Developed an on-device document ingestion engine with URL-to-Markdown normalization and persistent message history using expo-sqlite."
         tags: ["systems", "sqlite"]
