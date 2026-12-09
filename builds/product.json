@@ -16,10 +16,10 @@
       "start_date": "Aug 2024",
       "end_date": "Present",
       "bullets": [
-        "Independently took 5+ products from problem discovery through product definition, UX design, engineering, and launch, with 3 applications shipped to production.",
-        "Built and iterated on AI-driven mobile products including Refind and Voice Query, making product and technical tradeoffs around on-device latency, privacy, and UX.",
-        "Architected a full-stack healthcare workflow product (CarePin) with role-based permissions, automated geofencing, and offline PWA synchronization.",
-        "Worked across full-stack systems and mobile UI, translating fuzzy operational needs into intuitive workflows and shipping production-ready applications."
+        "Built and shipped 4+ mobile and web applications, taking ownership from problem identification and product planning through development, testing, and deployment.",
+        "Translated user problems into product requirements, intuitive user flows, and functional interfaces using React Native, React, Next.js, and Node.js.",
+        "Evaluated technical approaches and integrated APIs, databases, and platform capabilities to deliver practical solutions across mobile, web, and AI-powered products.",
+        "Iterated on product functionality and user experience, optimizing application performance, reliability, and usability across frontend and backend systems."
       ]
     }
   ],
@@ -27,21 +27,21 @@
     {
       "name": "Refind",
       "link": "https://github.com/tanay-787/refind",
-      "tech_stack": "React Native, Expo, ML-Kit OCR, SQLite, Zustand",
+      "tech_stack": "React Native, Expo, Kotlin, ML Kit OCR, SQLite FTS5, Zustand",
       "bullets": [
-        "Identified a user friction point in screenshot retrieval and defined an on-device recall experience matching natural human memory over filenames or dates.",
-        "Evaluated multiple search architectures, selecting an offline Kotlin OCR engine with SQLite FTS5 trigram tokenization to balance speed, privacy, and battery drain.",
-        "Shipped the complete end-to-end product with gesture-driven Material You UX, processing 3,000+ screenshots at ~1 job/sec with zero cloud dependency."
+        "Identified the friction in retrieving previously captured screenshots and conceptualized an on-device search experience based on how users remember information rather than filenames or dates.",
+        "Evaluated search architectures and implemented an offline-first retrieval system combining native Kotlin OCR with SQLite FTS5 prefix and trigram indexing, balancing speed, privacy, and resource efficiency.",
+        "Designed and shipped the end-to-end product with gesture-driven Material You interfaces and a crash-resilient background pipeline, processing 3,000+ screenshots at approximately 2 screenshots/sec without cloud dependencies."
       ]
     },
     {
       "name": "Voice Query",
       "link": "https://tanaycodes.vercel.app/voice-query",
-      "tech_stack": "React Native, Expo, Azure AI, SQLite",
+      "tech_stack": "React Native, Expo, Pipecat, FastAPI, Azure AI, Azure Speech, SQLite",
       "bullets": [
-        "Designed a voice-first conversational interaction enabling natural language querying and synthesis over complex unstructured documents.",
-        "Architected a hybrid AI pipeline evaluating Ministral-3B and Google Gemini API for summarization accuracy, latency, and context retention.",
-        "Implemented bi-directional speech interfaces with native Expo Speech STT/TTS and persistent conversation storage via expo-sqlite."
+        "Conceptualized a voice-first document companion that enables users to explore and query complex, unstructured documents through natural conversations.",
+        "Designed an AI-powered document processing pipeline using FastAPI and Azure AI Foundry, integrating contextual retrieval and language models for document-based Q&A.",
+        "Implemented real-time bidirectional voice interactions over WebSockets with Azure Speech, alongside persistent document context and conversation history using expo-sqlite."
       ]
     },
     {
@@ -49,9 +49,9 @@
       "link": "https://tanaycodes.vercel.app/care-pin",
       "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB, Auth0, Serwist, Leaflet",
       "bullets": [
-        "Designed and developed an offline-capable shift management PWA tailored for healthcare workers and managers to streamline attendance.",
-        "Constructed a type-safe GraphQL Yoga backend with Prisma ORM and NeonDB Postgres, implementing Auth0 role-based access controls.",
-        "Implemented automated GPS attendance verification utilizing Haversine distance geofencing and interactive Leaflet map boundaries."
+        "Designed and developed an offline-capable healthcare shift management PWA addressing attendance tracking workflows for healthcare workers and managers.",
+        "Translated role-specific requirements into a full-stack application using GraphQL Yoga, Prisma ORM, PostgreSQL, and Auth0 role-based authorization.",
+        "Implemented GPS-based attendance verification using Haversine distance calculations and interactive Leaflet geofencing to validate employee locations."
       ]
     }
   ],
@@ -59,41 +59,34 @@
     {
       "degree": "Bachelor of Science in Information Technology",
       "institution": "Royal College, Dombivli",
-      "graduation_year": "Aug 2022 -- Apr 2025"
+      "graduation_year": "Aug 2022 - Apr 2025"
     },
     {
-      "degree": "Full Stack Development Bootcamp",
+      "degree": "Full Stack Web & Mobile Development Program",
       "institution": "UpGrad India",
-      "graduation_year": "Feb 2024 -- Oct 2024"
-    }
-  ],
-  "achievements": [
-    {
-      "title": "Winner, Frontend UI Development Hackathon",
-      "organization": "Upgrad India",
-      "date": "Sep 2024"
+      "graduation_year": "Feb 2024 - Oct 2024"
     }
   ],
   "skills": [
     {
-      "category": "Product & Development",
-      "items": ["Product Design", "React Native", "React", "Next.js 15", "TypeScript", "Node.js"]
+      "category": "Product & Core Development",
+      "items": ["Product Thinking", "Problem Discovery", "User Flows & UX", "JavaScript", "TypeScript", "React", "Next.js", "React Native"]
     },
     {
       "category": "AI / ML",
-      "items": ["Azure AI", "Google Gemini", "MLKit OCR"]
+      "items": ["Azure AI Foundry(Open AI)", "Google ML Kit OCR", "Pipecat"]
     },
     {
-      "category": "Data",
-      "items": ["SQLite", "PostgreSQL", "MongoDB", "Prisma", "Drizzle"]
+      "category": "Databases & ORM",
+      "items": ["SQLite (FTS5)", "PostgreSQL", "MongoDB", "Cosmos DB", "Prisma", "Drizzle"]
     },
     {
       "category": "Backend & Infrastructure",
-      "items": ["GraphQL Yoga", "REST APIs", "Auth0", "Firebase", "Vercel", "GitHub Actions"]
+      "items": ["Node.js", "Python", "FastAPI", "GraphQL Yoga", "REST APIs", "WebSockets", "Auth0", "Firebase", "Vercel"]
     },
     {
-      "category": "AI DevTools",
-      "items": ["Antigravity CLI", "GH Copilot CLI", "Claude Code"]
+      "category": "Development Tools",
+      "items": ["Git", "GitHub Actions", "EAS Build / Submit", "Android Studio", "Xcode"]
     }
   ]
 }

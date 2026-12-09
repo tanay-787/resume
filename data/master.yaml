@@ -90,15 +90,15 @@ projects:
   - id: "qpas"
     name: "QPAS (Question Paper Archive System)"
     link: "https://qpas.vercel.app/"
-    tech_stack: "React, Node.js, MongoDB, Express, Cloudinary"
+    tech_stack: "React, Node.js, Express, Firebase Auth, Firestore, Firebase Storage, JWT"
     category: "Full Stack Web"
-    tags: ["fullstack", "web", "archive"]
-    summary: "Role-based institutional examination repository serving faculty and students."
+    tags: ["fullstack", "web", "archive", "firebase", "notifications"]
+    summary: "Role-based institutional question-paper management platform for students, educators, and administrators."
     bullets:
-      - text: "Built a centralized digital archive web application with granular role-based access control for students, educators, and institutional administrators."
+      - text: "Built role-based workflows for students, teachers, and administrators to upload, manage, search, and access institutional question papers."
         tags: ["web", "fullstack"]
-      - text: "Integrated multi-format document upload (PDF/DOCX) with Cloudinary storage, advanced faceted search, and institutional privacy controls."
-        tags: ["backend", "search"]
+      - text: "Implemented real-time Firestore notifications for membership requests and status changes, with Firebase Storage for document files."
+        tags: ["backend", "firebase", "notifications"]
 
 education:
   - degree: "Bachelor of Science in Information Technology"
@@ -130,7 +130,7 @@ skills:
     items: ["SQLite (FTS5)", "NeonDB (PostgreSQL)", "MongoDB", "Supabase", "Firebase"]
     tags: ["database"]
   - category: "AI & ML Integration"
-    items: ["Google Gemini API", "Azure AI Inference SDK", "Ministral-3B", "Google ML Kit OCR"]
+    items: ["Google Gemini API", "Azure AI Inference SDK", "Ministral-3B", "Google ML Kit OCR", "Open AI"]
     tags: ["ai"]
   - category: "Auth, DevOps & Tools"
     items: ["Auth0", "JWT (HttpOnly)", "Git", "GitHub Actions", "Release Please", "Vercel", "Docker Basics"]

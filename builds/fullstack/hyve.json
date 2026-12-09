@@ -1,0 +1,93 @@
+
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "Full Stack Developer | React, Next.js & AI",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Built and shipped 4+ cross-platform mobile and web applications using React, Next.js, React Native, Node.js, and Python-based backend technologies.",
+        "Developed responsive user interfaces and integrated REST and GraphQL APIs, translating product requirements into functional frontend experiences and backend workflows.",
+        "Designed and implemented backend services using FastAPI, Node.js, PostgreSQL, MongoDB, and SQLite, integrating databases and external services across applications.",
+        "Integrated AI capabilities into product workflows using Azure AI Foundry, Gemini APIs, and speech technologies, building practical AI-powered applications from concept to deployment."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Refind",
+      "link": "https://github.com/tanay-787/refind",
+      "tech_stack": "React Native, Expo, Kotlin, ML Kit OCR, SQLite FTS5, Zustand",
+      "bullets": [
+        "Identified the problem of retrieving previously captured screenshots and developed an on-device search product that helps users find information through natural text-based queries.",
+        "Evaluated search architectures and engineered an offline-first retrieval system combining native Kotlin OCR with SQLite FTS5 prefix and trigram indexing for efficient data processing and retrieval.",
+        "Designed and shipped the complete application with responsive Material You interfaces and a crash-resilient background processing pipeline, indexing 3,000+ screenshots at approximately 2 screenshots/sec without cloud dependencies."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/voice-query",
+      "tech_stack": "React Native, Expo, Pipecat, FastAPI, Azure AI, Azure Speech, SQLite",
+      "bullets": [
+        "Conceptualized and developed a voice-first document intelligence application that enables users to interact with complex documents through natural language conversations.",
+        "Built AI-powered backend services using Python, FastAPI, and Azure AI Foundry, integrating document processing, contextual retrieval, and language models for document-based Q&A.",
+        "Implemented real-time bidirectional voice communication using WebSockets and Azure Speech, integrating speech transcription, synthesis, and persistent document context."
+      ]
+    },
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB, Auth0, Serwist, Leaflet",
+      "bullets": [
+        "Designed and developed a full-stack healthcare shift management application with Next.js 15, delivering responsive interfaces and offline-capable workflows for healthcare workers and managers.",
+        "Developed type-safe GraphQL APIs using GraphQL Yoga, Prisma ORM, and PostgreSQL, integrating Auth0 authentication and role-based authorization for secure application workflows.",
+        "Implemented GPS-based attendance verification using Haversine distance calculations and interactive Leaflet geofencing to validate employee locations."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 - Apr 2025"
+    },
+    {
+      "degree": "Full Stack Web & Mobile Development Program",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 - Oct 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend & Product Development",
+      "items": ["JavaScript", "TypeScript", "React", "Next.js", "React Native", "Responsive UI Development", "API Integration", "UI/UX Implementation"]
+    },
+    {
+      "category": "AI / ML Integration",
+      "items": ["Azure AI Foundry (OpenAI)", "Google Gemini API", "Google ML Kit OCR"]
+    },
+    {
+      "category": "Databases & ORM",
+      "items": ["PostgreSQL", "MongoDB", "SQLite (FTS5)", "Cosmos DB", "Prisma", "Drizzle"]
+    },
+    {
+      "category": "Backend & Infrastructure",
+      "items": ["Python", "FastAPI", "Node.js", "GraphQL Yoga", "REST APIs", "WebSockets", "Auth0", "Firebase", "Vercel"]
+    },
+    {
+      "category": "Development Tools",
+      "items": ["Git", "GitHub Actions", "EAS Build / Submit", "Android Studio", "Xcode"]
+    }
+  ]
+}

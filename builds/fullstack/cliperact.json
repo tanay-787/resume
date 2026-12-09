@@ -1,0 +1,100 @@
+
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "Software Developer | JavaScript & Full-Stack",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Built 5+ software applications independently, taking ownership of frontend, backend, database design, testing, debugging, and deployment, with 3 applications shipped to production.",
+        "Developed full-stack and AI-powered applications using JavaScript, TypeScript, React, React Native, and Node.js, making technical decisions around performance, scalability, and user experience.",
+        "Designed and implemented CarePin, a full-stack healthcare workflow application featuring role-based authorization, automated geofencing, and offline-first PWA synchronization.",
+        "Worked across frontend and backend systems, integrating REST APIs, databases, and third-party services while translating requirements into maintainable, production-ready software."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Refind",
+      "link": "https://github.com/tanay-787/refind",
+      "tech_stack": "React Native, Expo, ML-Kit OCR, SQLite, Zustand",
+      "bullets": [
+        "Identified and solved a screenshot retrieval problem by building a mobile search application that enables natural-language-inspired text recall across thousands of locally stored screenshots.",
+        "Evaluated and implemented an offline-first search architecture combining native ML Kit OCR with SQLite FTS5 trigram indexing to optimize search performance, reliability, and resource consumption.",
+        "Built and shipped the end-to-end application with React Native and native Android integrations, processing 3,000+ screenshots at approximately 1 job/sec without cloud dependencies."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/voice-query",
+      "tech_stack": "React Native, Expo, Azure AI, SQLite",
+      "bullets": [
+        "Developed a voice-first document application using React Native, enabling users to query and interact with unstructured documents through conversational interfaces.",
+        "Designed and evaluated an AI processing pipeline integrating Ministral-3B and Google Gemini APIs, considering response accuracy, latency, and context retention.",
+        "Implemented speech-to-text and text-to-speech workflows using native Expo modules, with persistent conversation history and local data management through expo-sqlite."
+      ]
+    },
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB, Auth0, Serwist, Leaflet",
+      "bullets": [
+        "Built a full-stack, offline-capable healthcare shift management PWA using Next.js, helping healthcare workers and managers streamline attendance workflows.",
+        "Developed a type-safe GraphQL backend using GraphQL Yoga, Prisma ORM, and PostgreSQL, implementing authentication and role-based authorization with Auth0.",
+        "Implemented GPS-based attendance verification using Haversine distance calculations and interactive Leaflet maps to validate employee locations against configured geofences."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 -- Apr 2025"
+    },
+    {
+      "degree": "Full Stack Development Bootcamp",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 -- Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "Upgrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Core Development",
+      "items": ["JavaScript", "TypeScript", "React", "Next.js 15", "Node.js", "React Native"]
+    },
+    {
+      "category": "AI / ML",
+      "items": ["Azure AI", "Google Gemini", "MLKit OCR"]
+    },
+    {
+      "category": "Databases & ORM",
+      "items": ["SQLite", "PostgreSQL", "MongoDB", "Prisma", "Drizzle"]
+    },
+    {
+      "category": "Backend & Infrastructure",
+      "items": ["GraphQL Yoga", "REST APIs", "Auth0", "Firebase", "Vercel", "GitHub Actions"]
+    },
+    {
+      "category": "AI Development Tools",
+      "items": ["Antigravity CLI", "GH Copilot CLI", "Claude Code"]
+    }
+  ]
+}

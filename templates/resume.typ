@@ -73,6 +73,7 @@
 #if "summary" in data and data.summary != "" [
   == Summary
   #data.summary
+  #v(15pt)
 ]
 
 // ==================== EXPERIENCE ====================
@@ -128,7 +129,7 @@
 #if "education" in data and data.education.len() > 0 [
   == Education
   #for edu in data.education [
-    #block(below: 11pt)[
+    #block(below: 13pt)[
       #grid(
         columns: (1fr, auto),
         align: (left, right),

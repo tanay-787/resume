@@ -1,0 +1,87 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "React Native Developer | Expo & TypeScript",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "summary": "React Native/Expo developer experienced in shipping cross-platform products, native integrations, and responsive web interfaces. Focused on polished interactions, performance, and TypeScript.",
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Shipped 4+ cross-platform mobile and web products using React Native (Expo), Next.js, and Node.js.",
+        "Translated product requirements into user flows and polished UI, then owned implementation and iteration.",
+        "Integrated platform capabilities and APIs, including native Kotlin modules, WebSockets, and GraphQL.",
+        "Optimized mobile experiences for responsiveness and reliability, from gesture interactions to background indexing."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Refind",
+      "link": "https://github.com/tanay-787/refind",
+      "tech_stack": "React Native, Expo, TypeScript, Zustand, Kotlin/Expo JSI, ML Kit, SQLite FTS5",
+      "bullets": [
+        "Crafted an edge-to-edge Material You interface with pinch-to-zoom, pan, and swipe-to-dismiss interactions using HeroUI Native and Zustand.",
+        "Built a custom Kotlin Expo/JSI module integrating on-device ML Kit OCR and a crash-resilient background indexing pipeline.",
+        "Designed dual-index SQLite FTS5 prefix/trigram search with query-conditioned ranking, returning results in under 10 ms after indexing 3,000+ screenshots at about 2 per second."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/voice-query",
+      "tech_stack": "React Native, Expo, TypeScript, WebSockets, FastAPI, Azure AI",
+      "bullets": [
+        "Built a React Native/Expo document Q&A interface with live transcription, spoken answers, and citation-driven PDF page navigation.",
+        "Integrated audio streaming over WebSockets with a FastAPI/Pipecat backend and Azure Speech services for real-time voice interactions.",
+        "Synced the reader's active page with backend context so responses can cite and navigate to relevant passages."
+      ]
+    },
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js, TypeScript, GraphQL Yoga, Leaflet, Serwist",
+      "bullets": [
+        "Built a responsive Next.js 15 PWA with role-specific healthcare workflows and a Leaflet map for geofenced shift tracking.",
+        "Connected manager and care-worker flows to a GraphQL Yoga API, Auth0 role-based access, and offline-capable service-worker support."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 -- Apr 2025"
+    },
+    {
+      "degree": "Full Stack Development Bootcamp",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 -- Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "Upgrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend & Mobile",
+      "items": ["React Native", "Expo", "React", "Next.js", "TypeScript", "JavaScript", "Zustand", "Gesture Handler", "Reanimated"]
+    },
+    {
+      "category": "Native & Integration",
+      "items": ["Kotlin", "Expo Modules / JSI", "REST / GraphQL APIs", "WebSockets", "SQLite FTS5", "Git", "EAS Build"]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "Full-Stack Engineer | React Native & TypeScript",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "summary": "Full-stack product developer building React Native apps, web applications, and backend workflows. Shipped mobile products with geofencing, PostgreSQL APIs, background processing, and real-time voice experiences.",
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Shipped 4+ cross-platform mobile and web products using React Native (Expo), Next.js, and Node.js.",
+        "Owned product delivery from problem framing and user flows through implementation and iteration.",
+        "Integrated backend APIs and data workflows using GraphQL, PostgreSQL, REST, and SQLite.",
+        "Built product features spanning geofencing, background processing, and real-time voice interactions."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, TypeScript, GraphQL Yoga, Prisma, PostgreSQL, Auth0, Leaflet",
+      "bullets": [
+        "Built a healthcare shift-tracking PWA with role-specific manager and care-worker workflows using Next.js, TypeScript, and Ant Design.",
+        "Implemented GPS-based attendance verification with Haversine geofencing and interactive Leaflet map perimeters, backed by GraphQL Yoga, Prisma, and PostgreSQL."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/voice-query",
+      "tech_stack": "React Native, Expo, FastAPI, Pipecat, Azure AI Foundry, Azure Speech, WebSockets",
+      "bullets": [
+        "Built a voice-driven document Q&A experience with a React Native/Expo client and a FastAPI/Pipecat backend using Azure AI Foundry.",
+        "Streamed audio over WebSockets with Azure Speech for transcription and synthesis, syncing reading position and page citations with the PDF view."
+      ]
+    },
+    {
+      "name": "Refind",
+      "link": "https://github.com/tanay-787/refind",
+      "tech_stack": "React Native, Expo, Kotlin/Expo JSI, ML Kit, SQLite FTS5, Zustand",
+      "bullets": [
+        "Built a custom Kotlin Expo/JSI module for offline ML Kit OCR and a crash-resilient background indexing pipeline, processing 3,000+ screenshots at about 2 per second.",
+        "Engineered SQLite FTS5 prefix/trigram search with query-conditioned ranking, delivering sub-10ms search results while keeping user data on-device."
+      ]
+    },
+    {
+      "name": "QPAS",
+      "link": "https://qpas.vercel.app/",
+      "tech_stack": "React, Node.js, Express, Firebase Auth, Firestore, Firebase Storage, JWT",
+      "bullets": [
+        "Built role-based student, teacher, and admin workflows to upload, manage, search, and access institutional question papers using React, Express, and Firestore.",
+        "Implemented real-time Firestore notifications for membership requests and status changes, with Firebase Storage for document files and JWT-protected backend routes."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 -- Apr 2025"
+    },
+    {
+      "degree": "Full Stack Development Bootcamp",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 -- Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "Upgrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Mobile & Frontend",
+      "items": ["React Native", "Expo", "React", "Next.js", "TypeScript", "JavaScript", "Zustand"]
+    },
+    {
+      "category": "Backend & Data",
+      "items": ["Node.js", "GraphQL", "REST APIs", "PostgreSQL", "Prisma", "Supabase", "Firebase", "SQLite", "MongoDB"]
+    },
+    {
+      "category": "Platform & Integration",
+      "items": ["Kotlin", "Expo Modules / JSI", "WebSockets", "Auth0", "Git", "EAS Build"]
+    }
+  ]
+}
