@@ -17,7 +17,7 @@ experiences:
     end_date: "Present"
     tags: ["mobile", "fullstack", "react-native", "backend", "ai"]
     bullets:
-      - text: "Engineered and shipped 4+ production-ready cross-platform mobile and web applications using React Native (Expo SDK 52-54), Next.js 15, and Node.js."
+      - text: "Engineered 4+ cross-platform mobile and web applications using React Native (Expo SDK 52-57), Next.js 15, and Node.js across architecture, testing, and release workflows."
         tags: ["mobile", "fullstack"]
       - text: "Architected a high-throughput, crash-resilient background DAG pipeline processing 3,000+ screenshots at ~2 items/sec using Kotlin coroutines, ML Kit OCR, and SQLite FTS5."
         tags: ["mobile", "systems", "react-native"]
@@ -30,34 +30,34 @@ projects:
   - id: "refind"
     name: "Refind"
     link: "https://github.com/tanay-787/refind"
-    tech_stack: "React Native, Expo, Kotlin, ML Kit, SQLite FTS5, Zustand, HeroUI Native"
+    tech_stack: "React Native, Expo (SDK 56, Android), Kotlin, ML Kit OCR, SQLite FTS5, Drizzle ORM, Zustand, Uniwind, Release Please"
     category: "Mobile & Systems"
-    tags: ["mobile", "react-native", "systems", "ocr", "search"]
-    summary: "100% on-device private recall search engine for screenshots using native OCR and dual-tokenized FTS5."
+    tags: ["mobile", "android", "react-native", "systems", "ocr", "search"]
+    summary: "Android 8.0+ (API 26+) 100% on-device private recall search engine for screenshots using native ML Kit OCR and dual-tokenized FTS5."
     bullets:
-      - text: "Authored an in-tree Kotlin native module (expo-mlkit-ocr) with Expo JSI bindings and coroutines, running offline ML Kit models to index screenshots at ~2 imgs/sec with zero cloud dependency."
-        tags: ["mobile", "systems", "kotlin"]
-      - text: "Engineered a dual-leg SQLite FTS5 prefix and trigram tokenization engine with dynamic query-conditioned ranking, delivering instant sub-10ms full-text search as the user types."
+      - text: "Authored an in-tree Kotlin native module (expo-mlkit-ocr) with Expo Modules JSI bindings and coroutines for offline ML Kit OCR (~2 imgs/sec) and on-demand crop-and-scan extraction with zero cloud dependency."
+        tags: ["mobile", "android", "systems", "kotlin"]
+      - text: "Engineered a dual-leg SQLite FTS5 prefix and trigram tokenization engine with query-conditioned reranking, delivering instant full-text search as the user types."
         tags: ["search", "sqlite", "backend"]
-      - text: "Architected a durable background DAG pipeline (JobJournal) with SQLite lease-locking and Android Foreground Service sync, preventing Doze termination and guaranteeing crash resilience."
+      - text: "Architected a durable 4-stage background DAG pipeline (JobJournal: OCR → Postprocess → Keywords → FTS5) with SQLite lease-locking and Android Foreground Service sync (Pause/Resume notifications) to prevent Doze kills."
         tags: ["systems", "android", "architecture"]
-      - text: "Crafted an edge-to-edge Material You interface featuring fluid gesture interactions (pinch/zoom, pan, swipe-to-dismiss) using HeroUI Native and Zustand."
-        tags: ["frontend", "mobile", "ui"]
+      - text: "Crafted an edge-to-edge Material You interface with fluid gesture interactions (pinch-to-zoom, pan, swipe-to-dismiss), FlashList v2, and CI/CD APK release automation via Release Please and GitHub Actions."
+        tags: ["frontend", "mobile", "android", "ui", "devops"]
 
   - id: "voice-query"
     name: "Voice Query"
     link: "https://tanaycodes.vercel.app/voice-query"
-    tech_stack: "React Native, Expo, Pipecat, FastAPI, Azure AI Foundry, Azure Speech, Cosmos DB, SQLite"
+    tech_stack: "React Native, Expo (SDK 57, iOS-first), @expo/ui, Pipecat, FastAPI, Azure AI Foundry, Azure Speech, Cosmos DB, SQLite"
     category: "Mobile & AI"
-    tags: ["mobile", "ai", "react-native", "fullstack"]
-    summary: "Voice-first mobile platform for conversational document intelligence and contextual Q&A."
+    tags: ["mobile", "ios", "ai", "react-native", "fullstack"]
+    summary: "iOS-first, real-time voice-powered document reader for conversational Q&A and citation-synced PDF navigation."
     bullets:
-      - text: "Built a conversational document intelligence app with a Pipecat and FastAPI voice pipeline, Azure AI Foundry-powered document Q&A, and Cosmos DB-backed document context."
-        tags: ["ai", "mobile"]
-      - text: "Implemented real-time bidirectional voice over WebSockets, using Azure Speech for transcription and speech synthesis with a native Expo client."
-        tags: ["mobile", "voice"]
-      - text: "Developed an on-device document ingestion engine with URL-to-Markdown normalization and persistent message history using expo-sqlite."
-        tags: ["systems", "sqlite"]
+      - text: "Built an iOS-first voice document reader using Expo Dev Client, SwiftUI-backed @expo/ui controls, Liquid Glass effects, SF Symbols, and synced PDF viewing."
+        tags: ["ios", "mobile", "ui"]
+      - text: "Multiplexed 16kHz Int16 PCM audio and JSON control events (page navigation, transcription, interrupt) over WebSockets to a Pipecat and FastAPI voice pipeline powered by Azure AI Foundry and Cosmos DB."
+        tags: ["ai", "mobile", "voice", "backend"]
+      - text: "Resolved AVAudioSession category contention between AVAudioEngine capture and AVPlayer playback via explicit session switching, keepAudioSessionActive, and a 150ms hardware teardown cooldown for half-duplex turn-taking."
+        tags: ["ios", "systems", "audio"]
 
   - id: "care-pin"
     name: "CarePin"
@@ -121,7 +121,7 @@ skills:
     items: ["React Native", "Expo (SDK 52-54)", "EAS Build/Submit", "Kotlin (Expo Modules / JSI)", "Android Studio", "Metro"]
     tags: ["mobile"]
   - category: "Frontend & Web"
-    items: ["React", "Next.js 15", "TypeScript", "JavaScript (ESNext)", "Tailwind CSS", "HeroUI Native", "Ant Design"]
+    items: ["React", "Next.js 15", "TypeScript", "JavaScript (ESNext)", "Tailwind CSS", "Uniwind", "Ant Design"]
     tags: ["frontend", "web"]
   - category: "Backend & APIs"
     items: ["Node.js", "Express", "GraphQL Yoga", "RESTful APIs", "Prisma ORM", "Drizzle"]
