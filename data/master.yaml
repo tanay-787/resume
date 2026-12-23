@@ -5,7 +5,7 @@ personal:
   location: "Dombivli, India"
   github: "https://github.com/tanay-787"
   linkedin: "https://linkedin.com/in/tanay-gupte"
-  portfolio: "https://tanaycodes.vercel.app"
+  portfolio: "https://tanaygupte.dev"
   phone: ""
 
 experiences:
@@ -29,7 +29,7 @@ experiences:
 projects:
   - id: "refind"
     name: "Refind"
-    link: "https://github.com/tanay-787/refind"
+    link: "https://tanaygupte.dev/#refind"
     tech_stack: "React Native, Expo (SDK 56, Android), Kotlin, ML Kit OCR, SQLite FTS5, Drizzle ORM, Zustand, Uniwind, Release Please"
     category: "Mobile & Systems"
     tags: ["mobile", "android", "react-native", "systems", "ocr", "search"]
@@ -46,7 +46,7 @@ projects:
 
   - id: "voice-query"
     name: "Voice Query"
-    link: "https://tanaycodes.vercel.app/voice-query"
+    link: "https://tanaygupte.dev/#voice-query"
     tech_stack: "React Native, Expo (SDK 57, iOS-first), @expo/ui, Pipecat, FastAPI, Azure AI Foundry, Azure Speech, Cosmos DB, SQLite"
     category: "Mobile & AI"
     tags: ["mobile", "ios", "ai", "react-native", "fullstack"]
