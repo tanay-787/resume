@@ -1,11 +1,11 @@
 {
   "personal": {
     "name": "Tanay Gupte",
-    "title": "Software Developer | Product-Focused",
+    "title": "Product Engineer",
     "email": "tanaygupte22@gmail.com",
     "location": "Dombivli, India",
     "linkedin": "https://linkedin.com/in/tanay-gupte",
-    "portfolio": "https://tanaycodes.vercel.app",
+    "portfolio": "https://tanaygupte.dev",
     "github": "https://github.com/tanay-787",
     "phone": ""
   },
@@ -26,7 +26,7 @@
   "projects": [
     {
       "name": "Refind",
-      "link": "https://github.com/tanay-787/refind",
+      "link": "https://tanaygupte.dev/refind",
       "tech_stack": "React Native, Expo, Kotlin, ML Kit OCR, SQLite FTS5, Zustand",
       "bullets": [
         "Identified the friction in retrieving previously captured screenshots and conceptualized an on-device search experience based on how users remember information rather than filenames or dates.",
@@ -36,7 +36,7 @@
     },
     {
       "name": "Voice Query",
-      "link": "https://tanaycodes.vercel.app/voice-query",
+      "link": "https://tanaygupte.dev/voice-query",
       "tech_stack": "React Native, Expo, Pipecat, FastAPI, Azure AI, Azure Speech, SQLite",
       "bullets": [
         "Conceptualized a voice-first document companion that enables users to explore and query complex, unstructured documents through natural conversations.",
@@ -46,7 +46,7 @@
     },
     {
       "name": "CarePin",
-      "link": "https://tanaycodes.vercel.app/care-pin",
+      "link": "https://tanaygupte.dev/care-pin",
       "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB, Auth0, Serwist, Leaflet",
       "bullets": [
         "Designed and developed an offline-capable healthcare shift management PWA addressing attendance tracking workflows for healthcare workers and managers.",
