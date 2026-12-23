@@ -16,10 +16,18 @@
       "start_date": "Aug 2024",
       "end_date": "Present",
       "bullets": [
-        "Built and shipped 4+ mobile and web applications, taking ownership from problem identification and product planning through development, testing, and deployment.",
-        "Translated user problems into product requirements, intuitive user flows, and functional interfaces using React Native, React, Next.js, and Node.js.",
-        "Evaluated technical approaches and integrated APIs, databases, and platform capabilities to deliver practical solutions across mobile, web, and AI-powered products.",
-        "Iterated on product functionality and user experience, optimizing application performance, reliability, and usability across frontend and backend systems."
+        "Owned 4+ mobile and web products from scoping through UI, backend, and release using React Native, Expo, Next.js, and FastAPI.",
+        "Shipped under tight deadlines including a winning 48-hour hackathon app and 1-week builds by cutting non-core features early.",
+        "Automated Android APK releases with GitHub Actions, Release Please, and Obtainium while favoring local-first stacks where cloud was unnecessary.",
+        [
+          { "text": "Merged a Gradle fix in " },
+          { "text": "rn-mlkit-ocr #5", "url": "https://github.com/ahmeterenodaci/rn-mlkit-ocr/pull/5" },
+          { "text": " and reported Expo SDK bugs fixed upstream in " },
+          { "text": "media-library permission types", "url": "https://github.com/expo/expo/issues/47162" },
+          { "text": " and " },
+          { "text": "speech pause docs", "url": "https://github.com/expo/expo/issues/42762" },
+          { "text": "." }
+        ]
       ]
     }
   ],
@@ -27,31 +35,30 @@
     {
       "name": "Refind",
       "link": "https://tanaygupte.dev/refind",
-      "tech_stack": "React Native, Expo, Kotlin, ML Kit OCR, SQLite FTS5, Zustand",
+      "tech_stack": "React Native, Expo, TypeScript, Kotlin, ML Kit OCR, SQLite FTS5, Drizzle",
       "bullets": [
-        "Identified the friction in retrieving previously captured screenshots and conceptualized an on-device search experience based on how users remember information rather than filenames or dates.",
-        "Evaluated search architectures and implemented an offline-first retrieval system combining native Kotlin OCR with SQLite FTS5 prefix and trigram indexing, balancing speed, privacy, and resource efficiency.",
-        "Designed and shipped the end-to-end product with gesture-driven Material You interfaces and a crash-resilient background pipeline, processing 3,000+ screenshots at approximately 2 screenshots/sec without cloud dependencies."
+        "Chose SQLite FTS5 prefix and trigram indexing over embedding models for literal recall to avoid model bloat and deliver instant offline search.",
+        "Authored the Kotlin JSI module expo-mlkit-ocr wrapping bundled offline ML Kit models with on-demand region OCR for fully local text extraction.",
+        "Built a crash-resilient 4-stage SQLite JobJournal pipeline with foreground Pause and Resume controls that indexed 3,000+ screenshots at roughly 2 per second."
       ]
     },
     {
-      "name": "Voice Query",
+      "name": "VoiceQuery",
       "link": "https://tanaygupte.dev/voice-query",
-      "tech_stack": "React Native, Expo, Pipecat, FastAPI, Azure AI, Azure Speech, SQLite",
+      "tech_stack": "React Native, Expo, Python, FastAPI, Pipecat, WebSockets, Azure AI, SQLite",
       "bullets": [
-        "Conceptualized a voice-first document companion that enables users to explore and query complex, unstructured documents through natural conversations.",
-        "Designed an AI-powered document processing pipeline using FastAPI and Azure AI Foundry, integrating contextual retrieval and language models for document-based Q&A.",
-        "Implemented real-time bidirectional voice interactions over WebSockets with Azure Speech, alongside persistent document context and conversation history using expo-sqlite."
+        "Designed a voice-first PDF companion around verifiable trust by opening documents with a spoken briefing and jumping straight to each cited page.",
+        "Built CitationSplitterProcessor to strip page marker tags from speech while sending navigation events alongside 16 kHz PCM audio over WebSockets.",
+        "Eliminated iOS AVAudioSession contention and echo loops by enforcing half-duplex turn boundaries with a 150 ms hardware teardown cooldown."
       ]
     },
     {
       "name": "CarePin",
       "link": "https://tanaygupte.dev/care-pin",
-      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB, Auth0, Serwist, Leaflet",
+      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB, Auth0, Serwist, React-Leaflet",
       "bullets": [
-        "Designed and developed an offline-capable healthcare shift management PWA addressing attendance tracking workflows for healthcare workers and managers.",
-        "Translated role-specific requirements into a full-stack application using GraphQL Yoga, Prisma ORM, PostgreSQL, and Auth0 role-based authorization.",
-        "Implemented GPS-based attendance verification using Haversine distance calculations and interactive Leaflet geofencing to validate employee locations."
+        "Explored role-split shift tracking in a 7-day PWA featuring one-tap mobile check-in with notes for workers and live roster, logs, and geofence controls for managers.",
+        "Built typed GraphQL Yoga and Prisma APIs on NeonDB with Auth0 RBAC and Leaflet Haversine geofencing to capture verified shift times and locations."
       ]
     }
   ],
@@ -59,34 +66,41 @@
     {
       "degree": "Bachelor of Science in Information Technology",
       "institution": "Royal College, Dombivli",
-      "graduation_year": "Aug 2022 - Apr 2025"
+      "graduation_year": "Aug 2022 – Apr 2025"
     },
     {
       "degree": "Full Stack Web & Mobile Development Program",
       "institution": "UpGrad India",
-      "graduation_year": "Feb 2024 - Oct 2024"
+      "graduation_year": "Feb 2024 – Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "UpGrad India",
+      "date": "Sep 2024"
     }
   ],
   "skills": [
     {
-      "category": "Product & Core Development",
-      "items": ["Product Thinking", "Problem Discovery", "User Flows & UX", "JavaScript", "TypeScript", "React", "Next.js", "React Native"]
+      "category": "Languages",
+      "items": ["TypeScript", "JavaScript", "Python", "Kotlin", "SQL"]
     },
     {
-      "category": "AI / ML",
-      "items": ["Azure AI Foundry(Open AI)", "Google ML Kit OCR", "Pipecat"]
+      "category": "Frontend & Mobile",
+      "items": ["React Native", "Expo", "React", "Next.js 15", "Tailwind CSS", "Uniwind", "Zustand", "Reanimated"]
     },
     {
-      "category": "Databases & ORM",
-      "items": ["SQLite (FTS5)", "PostgreSQL", "MongoDB", "Cosmos DB", "Prisma", "Drizzle"]
+      "category": "Backend & APIs",
+      "items": ["Node.js", "Express", "FastAPI", "GraphQL Yoga", "REST", "WebSockets", "Auth0", "JWT"]
     },
     {
-      "category": "Backend & Infrastructure",
-      "items": ["Node.js", "Python", "FastAPI", "GraphQL Yoga", "REST APIs", "WebSockets", "Auth0", "Firebase", "Vercel"]
+      "category": "Data & AI",
+      "items": ["SQLite (FTS5)", "PostgreSQL", "MongoDB", "Cosmos DB", "Prisma", "Drizzle", "Pipecat", "OpenAI", "ML Kit"]
     },
     {
-      "category": "Development Tools",
-      "items": ["Git", "GitHub Actions", "EAS Build / Submit", "Android Studio", "Xcode"]
+      "category": "Shipping",
+      "items": ["Git", "GitHub Actions", "Release Please", "EAS", "Firebase", "Vercel", "Android Studio", "Xcode"]
     }
   ]
 }

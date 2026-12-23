@@ -28,6 +28,21 @@
 
 #show link: set text(fill: link-color)
 
+// Renders either a plain string bullet or an array of {text, url?} segments
+#let render-bullet(item) = {
+  if type(item) == array {
+    item.map(part => {
+      if "url" in part and part.url != "" {
+        link(part.url)[#part.text]
+      } else {
+        part.text
+      }
+    }).join()
+  } else {
+    item
+  }
+}
+
 // Section Headings: uppercase, dark red (#4F0F0F), followed by titlerule
 #show heading.where(level: 2): it => block(
   above: 7pt,
@@ -89,7 +104,7 @@
       )
       #v(-4pt)
       #if "bullets" in exp [
-        #list(..exp.bullets)
+        #list(..exp.bullets.map(render-bullet))
       ]
     ]
   ]
@@ -119,7 +134,7 @@
       )
       #v(-4pt)
       #if "bullets" in proj [
-        #list(..proj.bullets)
+        #list(..proj.bullets.map(render-bullet))
       ]
     ]
   ]
