@@ -1,0 +1,99 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "Full-Stack Developer | App, AI & Web",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Engineered 4+ iOS, Android, and web applications using React Native (Expo SDK 52-57), React, Next.js 15, Node.js, and Python across architecture, testing, and deployment.",
+        "Built AI/LLM-powered workflows integrating Google Gemini API, Azure AI Foundry, Pipecat voice pipelines, and ML Kit OCR across mobile and backend services.",
+        "Designed relational and document data layers with PostgreSQL, Supabase, SQLite (FTS5), and MongoDB, securing APIs via REST, GraphQL, Auth0 RBAC, and HttpOnly JWTs.",
+        "Maintained reproducible repositories with strict TypeScript checks, Conventional Commits (Husky/Commitlint), GitHub Actions CI, and Release Please."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Refind",
+      "link": "https://tanaycodes.vercel.app/#refind",
+      "tech_stack": "React Native, Expo (Android), Kotlin, ML Kit OCR, SQLite FTS5, Drizzle, Uniwind",
+      "bullets": [
+        "Authored an in-tree native module with JSI bindings and coroutines for offline OCR (~2 imgs/sec) and on-demand crop-and-scan extraction.",
+        "Engineered a durable 4-stage background DAG pipeline with lease-locking and Foreground Service sync preventing Android Doze kills across 3,000+ screenshots.",
+        "Built dual-leg prefix/trigram search with query-conditioned reranking, Material You gesture UI, and CI/CD APK release automation (Release Please)."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/#voice-query",
+      "tech_stack": "React Native, Expo (iOS), Pipecat, FastAPI, Azure AI, Cosmos DB, SQLite",
+      "bullets": [
+        "Built an iOS-first voice document reader with Expo Dev Client, SwiftUI-backed @expo/ui controls, Liquid Glass effects, and synced PDF viewing.",
+        "Multiplexed 16kHz PCM audio and JSON control events (page navigation, transcription, interrupt) over WebSockets for real-time citation-aware Q&A.",
+        "Resolved AVAudioSession contention between AVAudioEngine and AVPlayer via session switching and a 150ms teardown cooldown for reliable turn-taking."
+      ]
+    },
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist, Leaflet",
+      "bullets": [
+        "Built an offline-capable healthcare shift management PWA with role-specific workflows for managers and care workers.",
+        "Designed a type-safe GraphQL API with role-based access control for secure shift scheduling and staff data segregation.",
+        "Implemented GPS attendance verification using Haversine distance checks and interactive map perimeters for automated geofencing."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 – Apr 2025"
+    },
+    {
+      "degree": "Full Stack Web & Mobile Development Program",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 – Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "UpGrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "App & Web",
+      "items": ["React Native", "Expo", "React.js", "Next.js 15", "JavaScript", "TypeScript", "HTML", "CSS", "Uniwind"]
+    },
+    {
+      "category": "AI & Agents",
+      "items": ["Google Gemini API", "Azure AI Foundry", "Pipecat", "ML Kit OCR", "WebSockets"]
+    },
+    {
+      "category": "Backend & APIs",
+      "items": ["REST APIs", "Node.js", "Express", "Python", "FastAPI", "GraphQL Yoga"]
+    },
+    {
+      "category": "Databases & Auth",
+      "items": ["PostgreSQL", "Supabase", "SQLite (FTS5)", "MongoDB", "Prisma", "Auth0", "JWT"]
+    },
+    {
+      "category": "DevOps & Tools",
+      "items": ["Git", "GitHub Actions", "Release Please", "EAS Build/Submit", "Vercel"]
+    }
+  ]
+}

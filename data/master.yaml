@@ -25,6 +25,8 @@ experiences:
         tags: ["fullstack", "backend", "web"]
       - text: "Built voice-driven multimodal AI applications combining Google Gemini API, Ministral-3B via Azure AI Inference SDK, and native speech synthesis on-device."
         tags: ["ai", "mobile"]
+      - text: "Merged a Gradle fix in rn-mlkit-ocr #5 (https://github.com/ahmeterenodaci/rn-mlkit-ocr/pull/5) and reported Expo SDK bugs fixed upstream in media-library permission types (https://github.com/expo/expo/issues/47162) and speech pause docs (https://github.com/expo/expo/issues/42762)."
+        tags: ["opensource", "mobile", "docs"]
 
 projects:
   - id: "refind"
@@ -56,12 +58,14 @@ projects:
         tags: ["ios", "mobile", "ui"]
       - text: "Multiplexed 16kHz Int16 PCM audio and JSON control events (page navigation, transcription, interrupt) over WebSockets to a Pipecat and FastAPI voice pipeline powered by Azure AI Foundry and Cosmos DB."
         tags: ["ai", "mobile", "voice", "backend"]
+      - text: "Built CitationSplitterProcessor to strip page marker tags from speech while sending navigation events alongside 16kHz PCM audio over WebSockets."
+        tags: ["ai", "voice", "python", "systems"]
       - text: "Resolved AVAudioSession category contention between AVAudioEngine capture and AVPlayer playback via explicit session switching, keepAudioSessionActive, and a 150ms hardware teardown cooldown for half-duplex turn-taking."
         tags: ["ios", "systems", "audio"]
 
   - id: "care-pin"
     name: "CarePin"
-    link: "https://tanaycodes.vercel.app/care-pin"
+    link: "https://tanaygupte.dev/care-pin"
     tech_stack: "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist (PWA)"
     category: "Full Stack Web"
     tags: ["fullstack", "backend", "web", "pwa"]
@@ -133,5 +137,8 @@ skills:
     items: ["Google Gemini API", "Azure AI Inference SDK", "Ministral-3B", "Google ML Kit OCR", "Open AI"]
     tags: ["ai"]
   - category: "Auth, DevOps & Tools"
-    items: ["Auth0", "JWT (HttpOnly)", "Git", "GitHub Actions", "Release Please", "Vercel", "Docker Basics"]
+    items: ["Auth0", "JWT (HttpOnly)", "Git", "GitHub Actions", "Release Please", "Fastlane", "Husky", "Commitlint", "ESLint", "Vercel", "Docker Basics"]
     tags: ["devops", "tools"]
+  - category: "AI Coding Agents & DevTools"
+    items: ["Claude Code", "GitHub Copilot CLI", "Antigravity CLI", "Google Stitch"]
+    tags: ["ai", "devtools"]

@@ -1,0 +1,99 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "Frontend Developer | React, Next.js & TypeScript",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Engineered 4+ web and cross-platform mobile applications with React, Next.js 15 (App Router), React Native, and TypeScript from UI architecture through API integration.",
+        "Built responsive, accessible component systems with Tailwind CSS, adaptive dark/light design tokens, Zustand state management, and fluid gesture/motion interactions.",
+        "Read and authored backend APIs (REST, GraphQL Yoga, FastAPI, WebSockets) and PostgreSQL/SQLite schemas to scope and ship end-to-end frontend features cleanly.",
+        "Maintained reproducible repositories using strict TypeScript checks, Conventional Commits (Husky/Commitlint), GitHub Actions CI/CD, and AI-assisted workflows."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, React, Ant Design v5, GraphQL Yoga, Prisma, Auth0, Serwist, Leaflet",
+      "bullets": [
+        "Built an offline-capable healthcare shift management PWA with role-specific App Router interfaces and responsive workflows for managers and care workers.",
+        "Designed a type-safe GraphQL API integration with role-based access control for secure shift scheduling and staff data segregation.",
+        "Implemented GPS attendance verification using Haversine distance checks and interactive map perimeters for automated geofencing."
+      ]
+    },
+    {
+      "name": "Refind",
+      "link": "https://tanaycodes.vercel.app/#refind",
+      "tech_stack": "React Native, Expo (Android), TypeScript, Zustand, Uniwind, Tailwind v4, SQLite FTS5",
+      "bullets": [
+        "Crafted an edge-to-edge Material You interface with adaptive theming, FlashList v2 virtualization, and fluid pinch/pan/swipe gesture interactions.",
+        "Built instant dual-leg prefix/trigram search with live query-conditioned reranking across 3,000+ indexed screenshots.",
+        "Maintained an open-source Apache-2.0 codebase with strict type-checks, automated GitHub Actions CI, and Release Please versioning."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/#voice-query",
+      "tech_stack": "React Native, Expo (iOS), TypeScript, Zustand, WebSockets, Pipecat, FastAPI",
+      "bullets": [
+        "Built an iOS-first voice document reader with real-time listening/processing/answering UI states, Liquid Glass effects, and synced PDF viewing.",
+        "Multiplexed 16kHz PCM audio and JSON control events (page navigation, transcription, interrupt) over WebSockets for live citation-aware Q&A.",
+        "Resolved AVAudioSession contention via explicit session switching and a 150ms teardown cooldown for reliable half-duplex turn-taking."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 – Apr 2025"
+    },
+    {
+      "degree": "Full Stack Web & Mobile Development Program",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 – Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "UpGrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend & UI",
+      "items": ["React", "Next.js 15", "TypeScript", "JavaScript", "Tailwind CSS", "Uniwind", "HTML", "CSS"]
+    },
+    {
+      "category": "State & Mobile",
+      "items": ["Zustand", "React Native", "Expo", "FlashList v2", "Reanimated", "Gesture Handler", "Ant Design"]
+    },
+    {
+      "category": "Backend & Data",
+      "items": ["REST APIs", "GraphQL Yoga", "WebSockets", "Node.js", "PostgreSQL", "SQLite", "Prisma", "Auth0"]
+    },
+    {
+      "category": "Tooling & CI/CD",
+      "items": ["Git", "GitHub Actions", "Release Please", "Vercel", "ESLint", "Husky"]
+    },
+    {
+      "category": "AI DevTools",
+      "items": ["Claude Code", "GitHub Copilot CLI", "Antigravity CLI", "Google Stitch"]
+    }
+  ]
+}

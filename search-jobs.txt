@@ -1,0 +1,73 @@
+JOB SEARCH PLAYBOOK (Startups Only · Zero Fees · No LinkedIn / Ashby)
+====================================================================
+
+TIP: In Google, after running a query, click:
+  Tools -> Any time -> Past week (or Past month)
+This kills 90% of stale / evergreen zombie postings.
+
+--------------------------------------------------------------------
+1. DIRECT STARTUP ATS BOARDS (Workable, Greenhouse, Lever, Zoho, Keka, Breezy)
+--------------------------------------------------------------------
+
+[React Native / Expo]
+(site:apply.workable.com OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:zohorecruit.in OR site:careers.keka.com OR site:breezy.hr) ("React Native" OR "Expo") ("India" OR "remote" OR "worldwide") -senior -staff -lead -principal -unpaid
+
+[Swift / iOS]
+(site:apply.workable.com OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:zohorecruit.in OR site:careers.keka.com OR site:breezy.hr) ("iOS" OR "Swift" OR "SwiftUI") ("India" OR "remote" OR "worldwide") -senior -staff -lead -principal -unpaid
+
+[Global Remote Indie / AI Startups (skip "India" filter)]
+(site:apply.workable.com OR site:job-boards.greenhouse.io OR site:jobs.lever.co) ("Expo" OR "React Native") ("anywhere" OR "worldwide" OR "global" OR "APAC") -senior -staff -lead
+
+--------------------------------------------------------------------
+2. HIDDEN DIRECT COMPANY CAREER PAGES (Excludes big aggregators + Ashby)
+--------------------------------------------------------------------
+
+[React Native / Expo]
+inurl:careers ("React Native" OR "Expo") ("India" OR "remote") ("0-2" OR "0-1" OR "1-2" OR "junior" OR "fresher" OR "intern") -unpaid -site:linkedin.com -site:indeed.com -site:naukri.com -site:glassdoor.com -site:ashbyhq.com -site:internshala.com
+
+[Swift / iOS]
+inurl:careers ("iOS" OR "Swift" OR "SwiftUI") ("India" OR "remote") ("0-2" OR "0-1" OR "1-2" OR "junior" OR "fresher" OR "intern") -unpaid -site:linkedin.com -site:indeed.com -site:naukri.com -site:glassdoor.com -site:ashbyhq.com -site:internshala.com
+
+--------------------------------------------------------------------
+3. STARTUP BOARDS (Wellfound + YC Work at a Startup)
+--------------------------------------------------------------------
+
+(site:wellfound.com OR site:workatastartup.com) ("React Native" OR "Expo" OR "Swift") ("India" OR "remote") ("intern" OR "junior" OR "0-" OR "1-") -unpaid
+
+--------------------------------------------------------------------
+4. COMMUNITY FEEDS (Bookmark)
+--------------------------------------------------------------------
+
+- Swift Bengaluru (weekly iOS/Swift India roundup + RSS):
+  https://swiftbengaluru.org/careers
+
+- Hacker News "Who is hiring" (direct founder/CTO emails):
+  https://hnjobs.emilburzo.com
+  Search: "react native", "expo", or "swift" + "remote"
+
+--------------------------------------------------------------------
+5. KEYWORD SWAPS TO TEST
+--------------------------------------------------------------------
+
+Role synonyms:
+  "Mobile Engineer" | "Founding Mobile" | "App Developer" | "SDE-1"
+
+Stack / Unfair-edge keywords:
+  "offline" | "SQLite" | "FTS5" | "JSI" | "Expo Modules" | "EAS"
+  "WebSockets" | "AVAudioSession" | "SwiftUI" | "UIKit" | "TypeScript"
+
+Extra noise exclusions:
+  -senior -staff -lead -principal -unpaid -"fee" -"5+ years" -"4+ years"
+
+--------------------------------------------------------------------
+6. 5-SECOND RED-FLAG CHECK BEFORE TAILORING A RESUME
+--------------------------------------------------------------------
+
+1. Check DATE POSTED first (skip zombie 2025/old listings unless confirmed active).
+2. Check APPLY FLOW (any application fee -> instant close tab).
+3. Check PAY (unpaid internship -> instant close tab).
+4. Check COMPANY (real product/app on App Store or Play Store? real founders?).
+5. Only then tailor a resume in resume-engine:
+   ./resume new mobile/<company>
+   ./resume compile mobile/<company>
+   ./resume preview mobile/<company>

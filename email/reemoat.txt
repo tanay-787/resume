@@ -1,0 +1,21 @@
+To: jobs@reemoat.com
+Subject: Software Engineer Intern
+
+Hi Reemoat Team,
+
+I really like what you're building with Reemoat, and would love to hear more about the paid layer the team is building around the open core.
+
+Here's what I've done so far:
+
+- Open-source contributions: Merged a Gradle fix in rn-mlkit-ocr (https://github.com/ahmeterenodaci/rn-mlkit-ocr/pull/5) and reported Expo SDK bugs fixed upstream in media-library permission types (https://github.com/expo/expo/issues/47162) and speech pause docs (https://github.com/expo/expo/issues/42762).
+- Refind: Open-source (Apache-2.0) local-first Android app in TypeScript/React Native with a Kotlin native module, Release Please, Conventional Commits, and CI checks: https://github.com/tanay-787/refind
+- Voice Query: iOS-first React Native and Python/FastAPI monorepo with WebSocket audio/JSON multiplexing and documented audio invariants (AGENTS.md): https://tanaygupte.dev/#voice-query
+- CarePin: Exploratory Full-stack TypeScript/Next.js/GraphQL PWA: https://tanaygupte.dev/care-pin
+
+Portfolio: https://tanaygupte.dev
+GitHub: https://github.com/tanay-787
+
+I'm available for the 2-7 PM Dubai Time (3:30-8:30 PM IST) overlap window, and would love to contribute and be a part of the team.
+
+Regards,
+Tanay Gupte

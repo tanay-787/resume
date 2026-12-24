@@ -1,0 +1,105 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "Mobile App Development Intern | React Native",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Engineered 4+ cross-platform mobile and web apps using React Native (Expo SDK 52-57), Next.js 15, and Node.js across testing and release workflows.",
+        "Architected a crash-resilient background DAG pipeline processing 3,000+ screenshots at ~2 items/sec with Kotlin coroutines, ML Kit OCR, and SQLite FTS5.",
+        "Built role-based web and mobile workflows integrating REST APIs, GraphQL Yoga, Firebase Auth/Firestore, and Auth0 authentication."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Refind",
+      "link": "https://tanaycodes.vercel.app/#refind",
+      "tech_stack": "React Native, Expo (Android), Kotlin, ML Kit OCR, SQLite FTS5",
+      "bullets": [
+        "Authored an in-tree Kotlin native module (expo-mlkit-ocr) via Expo Modules JSI for offline ML Kit OCR (~2 imgs/sec) and on-demand crop-and-scan.",
+        "Built a durable 4-stage DAG pipeline (JobJournal) with SQLite lease-locking and Foreground Service sync (Pause/Resume) to prevent Doze kills.",
+        "Crafted an edge-to-edge Material You UI with fluid gestures, FlashList v2, and CI/CD APK releases via Release Please and GitHub Actions."
+      ]
+    },
+    {
+      "name": "QPAS (Question Paper Archive System)",
+      "link": "https://qpas.vercel.app/",
+      "tech_stack": "React, Node.js, Express, Firebase Auth, Firestore, Storage",
+      "bullets": [
+        "Built role-based workflows for students, teachers, and admins to upload, manage, search, and access institutional question papers.",
+        "Implemented real-time Firestore notifications for membership requests and status changes, with Firebase Storage for document files."
+      ]
+    },
+    {
+      "name": "CleatCentral",
+      "link": "https://github.com/tanay-787/cleat-central",
+      "tech_stack": "React, Node.js, Express, MongoDB, JWT, Tailwind CSS",
+      "bullets": [
+        "Developed an e-commerce platform with React and Node.js/Express REST APIs, supporting attribute-based catalog filtering and cart persistence.",
+        "Implemented JWT auth in HttpOnly cookies, password hashing, and custom middleware for error handling and compression."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/#voice-query",
+      "tech_stack": "React Native, Expo (iOS), @expo/ui, Pipecat, FastAPI, SQLite",
+      "bullets": [
+        "Built an iOS-first voice document reader with Expo Dev Client, SwiftUI-backed @expo/ui controls, Liquid Glass effects, and synced PDF viewing.",
+        "Multiplexed 16kHz PCM audio and JSON control events over WebSockets to a Pipecat/FastAPI pipeline for citation-synced Q&A."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 – Apr 2025"
+    },
+    {
+      "degree": "Full Stack Web & Mobile Development Program",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 – Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "UpGrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Mobile",
+      "items": ["React Native", "Expo (SDK 52-57)", "EAS Build/Submit", "Kotlin (JSI)", "Android Studio"]
+    },
+    {
+      "category": "Frontend & State",
+      "items": ["JavaScript (ESNext)", "TypeScript", "React", "Next.js 15", "Zustand", "Tailwind CSS", "Uniwind"]
+    },
+    {
+      "category": "Backend & APIs",
+      "items": ["REST APIs", "Node.js", "Express", "GraphQL Yoga", "Prisma ORM", "Drizzle"]
+    },
+    {
+      "category": "Storage & Auth",
+      "items": ["Firebase (Auth, Firestore, Storage)", "SQLite (FTS5)", "MongoDB", "NeonDB (PostgreSQL)", "Supabase", "JWT"]
+    },
+    {
+      "category": "Tools & CI",
+      "items": ["Git", "GitHub Actions", "Release Please", "Vercel", "Docker Basics"]
+    }
+  ]
+}

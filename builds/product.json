@@ -37,9 +37,9 @@
       "link": "https://tanaygupte.dev/refind",
       "tech_stack": "React Native, Expo, TypeScript, Kotlin, ML Kit OCR, SQLite FTS5, Drizzle",
       "bullets": [
-        "Chose SQLite FTS5 prefix and trigram indexing over embedding models for literal recall to avoid model bloat and deliver instant offline search.",
-        "Authored the Kotlin JSI module expo-mlkit-ocr wrapping bundled offline ML Kit models with on-demand region OCR for fully local text extraction.",
-        "Built a crash-resilient 4-stage SQLite JobJournal pipeline with foreground Pause and Resume controls that indexed 3,000+ screenshots at roughly 2 per second."
+        "Designed a privacy-first lexical search engine using prefix and trigram indexing with query-conditioned reranking, achieving 10 ms median search latency across 4,097 screenshots.",
+        "Engineered a crash-resilient, three-stage indexing pipeline that processed 4,097 screenshots at 1.62 screenshots/sec, with zero failures across 12,291 stage executions.",
+        "Replaced a third-party OCR wrapper with an in-tree Kotlin module using in-memory landscape tiling, reaching 429 ms portrait and 574 ms landscape median OCR entirely on-device."
       ]
     },
     {

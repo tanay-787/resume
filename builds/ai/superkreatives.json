@@ -1,0 +1,99 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "AI-First Software Engineer | Full Stack & LLM Apps",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Engineered 4+ AI-powered web and mobile applications from concept to deployment using JavaScript, TypeScript, React, Next.js 15, Node.js, and Python.",
+        "Built conversational AI interfaces, voice pipelines, and automation workflows integrating Google Gemini API, Azure AI Foundry, OpenAI models, and Pipecat.",
+        "Developed backend REST and GraphQL APIs with Node.js, Express.js, and FastAPI backed by MongoDB, PostgreSQL, and SQLite with JWT/Auth0 security.",
+        "Accelerated delivery with daily AI-assisted workflows (Claude Code, GitHub Copilot CLI, Antigravity CLI) alongside strict TypeScript checks and GitHub Actions CI/CD."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/#voice-query",
+      "tech_stack": "React Native, Expo (iOS), Pipecat, FastAPI, Azure AI Foundry, Cosmos DB, SQLite",
+      "bullets": [
+        "Built a real-time conversational AI assistant for document Q&A with a streaming voice pipeline, contextual retrieval, and synced PDF viewing.",
+        "Multiplexed 16kHz PCM audio and JSON control events (page navigation, transcription, interrupt) over WebSockets for live citation-aware responses.",
+        "Resolved AVAudioSession contention between recording and playback via explicit session switching and a 150ms cooldown for reliable turn-taking."
+      ]
+    },
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, React, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist",
+      "bullets": [
+        "Built an offline-capable healthcare shift management PWA with role-specific workflows for managers and care workers.",
+        "Designed a type-safe GraphQL API with role-based access control for secure shift scheduling and staff data segregation.",
+        "Implemented GPS attendance verification using Haversine distance checks and interactive map perimeters for automated geofencing."
+      ]
+    },
+    {
+      "name": "Refind",
+      "link": "https://tanaycodes.vercel.app/#refind",
+      "tech_stack": "React Native, Expo (Android), Kotlin, ML Kit OCR, SQLite FTS5, Release Please, Uniwind",
+      "bullets": [
+        "Engineered an offline AI recall engine using a Kotlin JSI native module for on-device OCR (~2 imgs/sec) and dual-leg prefix/trigram search.",
+        "Architected a durable 4-stage automation DAG pipeline with lease-locking and Foreground Service sync surviving crashes across 3,000+ screenshots.",
+        "Maintained an open-source Apache-2.0 repository with automated GitHub Actions CI, semantic versioning, and changelog releases."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 – Apr 2025"
+    },
+    {
+      "degree": "Full Stack Web & Mobile Development Program",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 – Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "UpGrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "AI & LLM Apps",
+      "items": ["Google Gemini API", "OpenAI", "Azure AI Foundry", "Pipecat", "ML Kit OCR", "WebSockets"]
+    },
+    {
+      "category": "AI DevTools",
+      "items": ["Claude Code", "GitHub Copilot CLI", "Antigravity CLI", "Google Stitch"]
+    },
+    {
+      "category": "Backend & APIs",
+      "items": ["Node.js", "Express.js", "REST APIs", "Python", "FastAPI", "GraphQL Yoga"]
+    },
+    {
+      "category": "Frontend & Mobile",
+      "items": ["TypeScript", "JavaScript", "React", "Next.js 15", "React Native", "Tailwind CSS", "Uniwind"]
+    },
+    {
+      "category": "Data & DevOps",
+      "items": ["MongoDB", "PostgreSQL", "SQLite (FTS5)", "Prisma", "Auth0", "Git", "GitHub Actions"]
+    }
+  ]
+}

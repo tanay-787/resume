@@ -1,0 +1,99 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "React Native Developer | Expo (iOS & Android)",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Engineered 4+ cross-platform mobile and web apps using React Native (Expo SDK 52-57), Next.js 15, and Node.js across architecture, testing, and releases.",
+        "Architected a crash-resilient background DAG pipeline processing 3,000+ screenshots at ~2 items/sec with Kotlin coroutines, ML Kit OCR, and SQLite FTS5.",
+        "Deployed a full-stack healthcare PWA with GraphQL Yoga, Prisma, NeonDB Postgres, Auth0 authentication, and Haversine geofencing.",
+        "Built voice-driven multimodal AI apps combining Google Gemini API, Ministral-3B via Azure AI Inference SDK, and on-device speech synthesis."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Refind",
+      "link": "https://tanaycodes.vercel.app/#refind",
+      "tech_stack": "React Native, Expo (Android), Kotlin, ML Kit OCR, SQLite FTS5",
+      "bullets": [
+        "Authored an in-tree Kotlin native module (expo-mlkit-ocr) via Expo Modules JSI for offline ML Kit OCR (~2 imgs/sec) and on-demand crop-and-scan.",
+        "Engineered a dual-leg SQLite FTS5 prefix and trigram tokenization engine with query-conditioned reranking for instant on-device search.",
+        "Crafted an edge-to-edge Material You UI with fluid gestures (pinch-to-zoom, pan, swipe), FlashList v2, and Release Please APK CI/CD."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/#voice-query",
+      "tech_stack": "React Native, Expo (iOS), @expo/ui, Pipecat, FastAPI, Azure AI",
+      "bullets": [
+        "Built an iOS-first voice document reader with Expo Dev Client, SwiftUI-backed @expo/ui controls, Liquid Glass effects, and synced PDF viewing.",
+        "Multiplexed 16kHz PCM audio and JSON control events over WebSockets to a Pipecat/FastAPI pipeline powered by Azure AI Foundry and Cosmos DB.",
+        "Resolved AVAudioSession contention between AVAudioEngine and AVPlayer via session switching and a 150ms teardown cooldown for turn-taking."
+      ]
+    },
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist (PWA)",
+      "bullets": [
+        "Built a role-based healthcare shift management PWA with Next.js 15, Ant Design v5, and Serwist service workers for offline-capable workflows.",
+        "Constructed a type-safe GraphQL Yoga API with Prisma and NeonDB Postgres, integrating Auth0 RBAC for manager and care worker segregation.",
+        "Implemented GPS attendance verification using the Haversine formula and Leaflet map perimeters for automated shift geofencing."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 – Apr 2025"
+    },
+    {
+      "degree": "Full Stack Web & Mobile Development Program",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 – Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "UpGrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Mobile (iOS & Android)",
+      "items": ["React Native", "Expo (SDK 52-57)", "EAS Build/Submit", "Kotlin (JSI)", "Android Studio"]
+    },
+    {
+      "category": "Frontend & UI",
+      "items": ["React", "Next.js 15", "TypeScript", "JavaScript (ESNext)", "Tailwind CSS", "Uniwind", "Zustand"]
+    },
+    {
+      "category": "Backend & APIs",
+      "items": ["Node.js", "Express", "GraphQL Yoga", "REST APIs", "Prisma ORM", "Drizzle"]
+    },
+    {
+      "category": "Databases & Auth",
+      "items": ["SQLite (FTS5)", "NeonDB (PostgreSQL)", "MongoDB", "Supabase", "Firebase", "Auth0"]
+    },
+    {
+      "category": "DevOps & Tools",
+      "items": ["Git", "GitHub Actions", "Release Please", "Vercel", "Docker Basics"]
+    }
+  ]
+}

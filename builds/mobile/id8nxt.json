@@ -1,0 +1,99 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "Mobile Application Developer | React Native",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Engineered 4+ iOS, Android, and web applications from screen to API using React Native (Expo SDK 52-57), TypeScript, and Node.js across architecture, testing, and release pipelines.",
+        "Built offline-first, crash-resilient architectures—from a SQLite lease-locked DAG pipeline (3,000+ items) to Serwist service workers and local persistence.",
+        "Implemented native platform reliability and API integrations across WebSockets, REST/GraphQL, AVAudioSession switching, and Kotlin JSI modules.",
+        "Maintained reproducible, contributor-ready repositories with strict TypeScript checks, Conventional Commits (Husky/Commitlint), GitHub Actions CI, and Release Please."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Refind",
+      "link": "https://github.com/tanay-787/refind",
+      "tech_stack": "React Native, Expo (Android), Kotlin, ML Kit OCR, SQLite FTS5, Drizzle, Uniwind",
+      "bullets": [
+        "Engineered a 100% offline screenshot recall engine with an in-tree native module (JSI + coroutines) for ~2 imgs/sec OCR and on-demand text extraction.",
+        "Architected a durable 4-stage background DAG pipeline with lease-locking and Foreground Service sync that survives Android Doze kills and resumes cleanly.",
+        "Built dual-leg prefix/trigram search, gesture-driven UI, and an Apache-2.0 repo with CI/CD APK release automation (Release Please) and Obtainium updates."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/voice-query",
+      "tech_stack": "React Native, Expo (iOS), Pipecat, FastAPI, Azure AI, Cosmos DB, SQLite",
+      "bullets": [
+        "Built an iOS-first voice document reader with Expo Dev Client, SwiftUI-backed @expo/ui controls, Liquid Glass effects, and synced PDF viewing.",
+        "Multiplexed 16kHz PCM audio and JSON control events (page navigation, transcription, interrupt) over WebSockets for real-time citation-aware Q&A.",
+        "Resolved AVAudioSession contention between AVAudioEngine and AVPlayer via session switching and a 150ms teardown cooldown for reliable turn-taking."
+      ]
+    },
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist, Leaflet",
+      "bullets": [
+        "Built an offline-capable healthcare shift management PWA with role-specific workflows and service worker resilience for weak-network conditions.",
+        "Designed a type-safe GraphQL API with role-based access control for secure shift scheduling and staff data segregation.",
+        "Implemented GPS attendance verification using Haversine distance checks and interactive map perimeters for automated geofencing."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 – Apr 2025"
+    },
+    {
+      "degree": "Full Stack Web & Mobile Development Program",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 – Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "UpGrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Mobile",
+      "items": ["iOS", "Android", "React Native", "Expo", "EAS Build/Submit", "Xcode", "Kotlin", "Android Studio"]
+    },
+    {
+      "category": "Frontend & UI",
+      "items": ["TypeScript", "JavaScript", "React.js", "Next.js 15", "Tailwind CSS", "Uniwind"]
+    },
+    {
+      "category": "Backend & APIs",
+      "items": ["REST APIs", "GraphQL Yoga", "WebSockets", "Node.js", "Express", "FastAPI"]
+    },
+    {
+      "category": "Offline & Data",
+      "items": ["SQLite (FTS5)", "Drizzle", "PostgreSQL", "MongoDB", "Firebase", "Supabase", "Prisma"]
+    },
+    {
+      "category": "Reliability & CI",
+      "items": ["Git", "GitHub Actions", "Release Please", "Auth0", "JWT", "Docker Basics"]
+    }
+  ]
+}

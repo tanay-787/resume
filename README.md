@@ -10,6 +10,7 @@ A minimal, zero-bloat, ATS-compliant, single-page A4 resume generator powered by
 - **`data/tailored_sample.json`**: Baseline profile data.
 - **`builds/`**: Houses company-specific JSON data (version-controlled) and generated PDFs/PNGs (git-ignored, compiled on demand).
 - **`jds/`**: Directory to store target job descriptions.
+- **`email/`**: Plain-text, unformatted application email drafts (`<company-name>.txt`).
 
 ## Quick Reference
 
@@ -37,3 +38,4 @@ A minimal, zero-bloat, ATS-compliant, single-page A4 resume generator powered by
 2. Infy selects matching bullets & skills from `data/master.yaml` and writes `builds/<company>.json`.
 3. Compile and verify via `./resume compile <company>`.
 4. Inspect output via `./resume preview <company>`.
+5. Write plain-text application emails (if needed) to `email/<company-name>.txt`.

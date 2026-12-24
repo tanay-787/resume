@@ -1,0 +1,99 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "Junior Full Stack Developer | React, Node.js & Python",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Engineered 4+ web and cross-platform mobile applications using React, Next.js 15, JavaScript, TypeScript, Node.js, and Python across UI, API, and database layers.",
+        "Built reliable server-side APIs (REST, GraphQL Yoga, FastAPI, WebSockets) connecting frontend interfaces to PostgreSQL, MongoDB, and SQLite data flows.",
+        "Investigated and resolved complex runtime bugs including iOS audio session contention, background Doze kills, and offline state synchronization.",
+        "Maintained readable, team-ready codebases with strict TypeScript checks, Conventional Commits (Husky/Commitlint), architecture docs, and GitHub Actions CI."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, React, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist",
+      "bullets": [
+        "Built an offline-capable healthcare shift management PWA with role-specific workflows for managers and care workers.",
+        "Designed a type-safe GraphQL API with role-based access control for secure shift scheduling and staff data segregation.",
+        "Implemented GPS attendance verification using Haversine distance checks and interactive map perimeters for automated geofencing."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/#voice-query",
+      "tech_stack": "Python, FastAPI, Pipecat, React Native, Expo (iOS), Azure AI, Cosmos DB, SQLite",
+      "bullets": [
+        "Built a Python-backed voice document reader with an iOS-first React Native client, SwiftUI-backed @expo/ui controls, and synced PDF viewing.",
+        "Multiplexed 16kHz PCM audio and JSON control events (page navigation, transcription, interrupt) over WebSockets for real-time citation-aware Q&A.",
+        "Root-caused AVAudioSession contention between recording and playback, implementing session switching and a 150ms cooldown for reliable turn-taking."
+      ]
+    },
+    {
+      "name": "Refind",
+      "link": "https://tanaycodes.vercel.app/#refind",
+      "tech_stack": "React Native, Expo (Android), Kotlin, ML Kit OCR, SQLite FTS5, Drizzle, Uniwind",
+      "bullets": [
+        "Authored an in-tree native module with JSI bindings and coroutines for offline OCR (~2 imgs/sec) and on-demand crop-and-scan extraction.",
+        "Engineered a durable 4-stage background DAG pipeline with lease-locking and Foreground Service sync preventing crashes across 3,000+ screenshots.",
+        "Documented architecture, permissions, and contribution guidelines in an Apache-2.0 repo with automated CI and Release Please versioning."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 – Apr 2025"
+    },
+    {
+      "degree": "Full Stack Web & Mobile Development Program",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 – Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "UpGrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["JavaScript", "TypeScript", "Python", "Kotlin", "HTML", "CSS"]
+    },
+    {
+      "category": "Frontend & Mobile",
+      "items": ["React", "Next.js 15", "React Native", "Expo", "Tailwind CSS", "Uniwind", "Zustand"]
+    },
+    {
+      "category": "Backend & APIs",
+      "items": ["Node.js", "Express.js", "FastAPI", "Pipecat", "REST APIs", "GraphQL Yoga", "WebSockets"]
+    },
+    {
+      "category": "Databases & Auth",
+      "items": ["PostgreSQL", "SQLite (FTS5)", "MongoDB", "Prisma", "Drizzle", "Auth0", "JWT"]
+    },
+    {
+      "category": "Tooling & CI/CD",
+      "items": ["Git", "GitHub", "GitHub Actions", "Release Please", "Husky", "ESLint", "Vercel"]
+    }
+  ]
+}

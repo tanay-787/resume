@@ -1,0 +1,99 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "React Native Developer Intern | iOS & Android",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Engineered 4+ cross-platform mobile and web apps using React Native (Expo SDK 52-57), TypeScript, and Node.js across architecture, testing, and releases.",
+        "Architected a crash-resilient DAG pipeline processing 3,000+ screenshots (~2/sec) via Kotlin coroutines, ML Kit OCR, and SQLite FTS5.",
+        "Built real-time WebSocket audio streaming, geolocation-based geofencing, and REST/GraphQL API integrations across iOS and Android.",
+        "Automated reproducible APK releases and CI checks with Release Please and GitHub Actions."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/#voice-query",
+      "tech_stack": "React Native, Expo (iOS), @expo/ui, WebSockets, Pipecat, FastAPI, SQLite",
+      "bullets": [
+        "Built an iOS-first voice document reader with Expo Dev Client, SwiftUI-backed @expo/ui controls, Liquid Glass effects, and synced PDF viewing.",
+        "Multiplexed 16kHz PCM audio and JSON control events (navigation, transcription, interrupt) over WebSockets to a Pipecat/FastAPI pipeline.",
+        "Resolved AVAudioSession contention between AVAudioEngine and AVPlayer via session switching and a 150ms teardown cooldown for turn-taking."
+      ]
+    },
+    {
+      "name": "Refind",
+      "link": "https://tanaycodes.vercel.app/#refind",
+      "tech_stack": "React Native, Expo (Android), Kotlin (JSI), ML Kit OCR, SQLite FTS5",
+      "bullets": [
+        "Authored an in-tree Kotlin native module (expo-mlkit-ocr) via Expo Modules JSI for offline ML Kit OCR (~2 imgs/sec) and on-demand crop-and-scan.",
+        "Architected a durable 4-stage DAG pipeline (JobJournal) with SQLite lease-locking and Foreground Service sync (Pause/Resume) to prevent Doze kills.",
+        "Crafted an edge-to-edge Material You UI with fluid gestures (pinch-to-zoom, pan, swipe), FlashList v2, and Release Please APK CI/CD."
+      ]
+    },
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Leaflet",
+      "bullets": [
+        "Implemented GPS-based attendance verification using the Haversine formula and interactive Leaflet map perimeters for automated shift geofencing.",
+        "Built a role-based healthcare shift management PWA with Next.js 15, Ant Design v5, and Serwist service workers for offline-capable workflows.",
+        "Constructed a type-safe GraphQL Yoga API with Prisma and NeonDB Postgres, integrating Auth0 RBAC for manager and care worker segregation."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 – Apr 2025"
+    },
+    {
+      "degree": "Full Stack Web & Mobile Development Program",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 – Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "UpGrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Mobile & Native",
+      "items": ["React Native", "Expo (SDK 52-57)", "EAS Build/Submit", "Kotlin (JSI)", "Android Studio", "Metro"]
+    },
+    {
+      "category": "Frontend & State",
+      "items": ["JavaScript (ESNext)", "TypeScript", "React", "Next.js 15", "Zustand", "Tailwind CSS", "Uniwind"]
+    },
+    {
+      "category": "APIs & Realtime",
+      "items": ["REST APIs", "WebSockets", "GraphQL Yoga", "Node.js", "Express", "Prisma", "Drizzle"]
+    },
+    {
+      "category": "Data & Auth",
+      "items": ["SQLite (FTS5)", "NeonDB (PostgreSQL)", "MongoDB", "Firebase", "Supabase", "Auth0", "JWT"]
+    },
+    {
+      "category": "Tools & CI/CD",
+      "items": ["Git", "GitHub Actions", "Release Please", "Vercel", "Docker Basics"]
+    }
+  ]
+}

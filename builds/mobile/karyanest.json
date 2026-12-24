@@ -1,0 +1,99 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "React Native Developer",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaycodes.vercel.app",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Engineered and shipped 4+ cross-platform mobile and web applications using React Native (Expo SDK 52-54), React.js, JavaScript, TypeScript, and Node.js.",
+        "Architected a crash-resilient background pipeline in React Native and Kotlin coroutines processing 3,000+ screenshots at ~2 items/sec with ML Kit OCR and SQLite FTS5.",
+        "Built real-time voice-driven mobile interfaces in React Native and Expo integrating REST APIs, WebSockets, FastAPI, Azure Speech, and persistent expo-sqlite storage.",
+        "Developed responsive web applications with React, Next.js 15, HTML/CSS, Tailwind CSS, and REST/GraphQL APIs backed by PostgreSQL and MongoDB."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Refind",
+      "link": "https://github.com/tanay-787/refind",
+      "tech_stack": "React Native, Expo, Kotlin, ML Kit OCR, SQLite FTS5, Zustand, HeroUI Native",
+      "bullets": [
+        "Authored an in-tree Kotlin native module (expo-mlkit-ocr) with Expo JSI bindings and coroutines, running offline ML Kit models to index screenshots at ~2 imgs/sec.",
+        "Engineered a dual-leg SQLite FTS5 prefix and trigram tokenization engine with dynamic ranking, delivering sub-10ms full-text search as the user types.",
+        "Crafted an edge-to-edge Material You mobile interface with fluid gesture interactions (pinch/zoom, pan, swipe-to-dismiss) using HeroUI Native and Zustand."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaycodes.vercel.app/voice-query",
+      "tech_stack": "React Native, Expo, Pipecat, FastAPI, Azure AI, Azure Speech, SQLite",
+      "bullets": [
+        "Built a voice-first React Native mobile client connected to a Pipecat and FastAPI pipeline for conversational document intelligence and contextual Q&A.",
+        "Implemented real-time bidirectional voice streaming over WebSockets with Azure Speech for transcription and speech synthesis on mobile.",
+        "Developed an on-device document ingestion engine with URL-to-Markdown normalization and persistent message history using expo-sqlite."
+      ]
+    },
+    {
+      "name": "CarePin",
+      "link": "https://tanaycodes.vercel.app/care-pin",
+      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist, Leaflet",
+      "bullets": [
+        "Built an offline-capable healthcare shift management PWA with role-specific workflows for managers and care workers.",
+        "Designed a type-safe GraphQL API with role-based access control for secure shift scheduling and staff data segregation.",
+        "Implemented GPS attendance verification using Haversine distance checks and interactive map perimeters for automated geofencing."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 – Apr 2025"
+    },
+    {
+      "degree": "Full Stack Web & Mobile Development Program",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 – Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "UpGrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Mobile Development",
+      "items": ["React Native", "Expo", "EAS Build/Submit", "Kotlin (Expo Modules)", "Android Studio"]
+    },
+    {
+      "category": "Frontend & Web",
+      "items": ["JavaScript", "TypeScript", "React.js", "Next.js 15", "HTML", "CSS", "Tailwind CSS", "HeroUI Native"]
+    },
+    {
+      "category": "Backend & APIs",
+      "items": ["REST APIs", "Node.js", "Express", "FastAPI", "WebSockets", "GraphQL Yoga"]
+    },
+    {
+      "category": "Databases & Storage",
+      "items": ["SQLite (FTS5)", "PostgreSQL", "MongoDB", "Firebase", "Prisma"]
+    },
+    {
+      "category": "Tools & AI",
+      "items": ["Git", "GitHub Actions", "JWT", "Auth0", "Azure AI", "Google Gemini", "ML Kit OCR"]
+    }
+  ]
+}
