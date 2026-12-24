@@ -19,7 +19,7 @@ experiences:
     bullets:
       - text: "Engineered 4+ cross-platform mobile and web applications using React Native (Expo SDK 52-57), Next.js 15, and Node.js across architecture, testing, and release workflows."
         tags: ["mobile", "fullstack"]
-      - text: "Architected a high-throughput, crash-resilient background DAG pipeline processing 3,000+ screenshots at ~2 items/sec using Kotlin coroutines, ML Kit OCR, and SQLite FTS5."
+      - text: "Architected a crash-resilient 3-stage background DAG pipeline processing 4,097 screenshots at 1.62 screenshots/sec (429 ms portrait / 574 ms landscape p50 OCR) using Kotlin JSI coroutines, ML Kit OCR, and SQLite FTS5 with zero stage failures."
         tags: ["mobile", "systems", "react-native"]
       - text: "Designed and deployed a full-stack healthcare PWA with GraphQL Yoga, Prisma, NeonDB Postgres, Auth0 authentication, and Haversine geofencing for shift tracking."
         tags: ["fullstack", "backend", "web"]
@@ -35,14 +35,16 @@ projects:
     tech_stack: "React Native, Expo (SDK 56, Android), Kotlin, ML Kit OCR, SQLite FTS5, Drizzle ORM, Zustand, Uniwind, Release Please"
     category: "Mobile & Systems"
     tags: ["mobile", "android", "react-native", "systems", "ocr", "search"]
-    summary: "Android 8.0+ (API 26+) 100% on-device private recall search engine for screenshots using native ML Kit OCR and dual-tokenized FTS5."
+    summary: "Android 8.0+ (API 26+) zero-network on-device recall search engine for screenshots using native ML Kit OCR and dual-tokenized SQLite FTS5."
     bullets:
-      - text: "Authored an in-tree Kotlin native module (expo-mlkit-ocr) with Expo Modules JSI bindings and coroutines for offline ML Kit OCR (~2 imgs/sec) and on-demand crop-and-scan extraction with zero cloud dependency."
-        tags: ["mobile", "android", "systems", "kotlin"]
-      - text: "Engineered a dual-leg SQLite FTS5 prefix and trigram tokenization engine with query-conditioned reranking, delivering instant full-text search as the user types."
+      - text: "Designed a privacy-first lexical search engine using prefix and trigram indexing with BM25 ordering and query-conditioned reranking, achieving 10 ms median search latency across 4,097 screenshots (down from 181 ms) and 41% smaller DB storage."
         tags: ["search", "sqlite", "backend"]
-      - text: "Architected a durable 4-stage background DAG pipeline (JobJournal: OCR → Postprocess → Keywords → FTS5) with SQLite lease-locking and Android Foreground Service sync (Pause/Resume notifications) to prevent Doze kills."
+      - text: "Engineered a crash-resilient 3-stage SQLite JobJournal pipeline (OCR → Postprocess → Index FTS5) with lease-locking, in-app Pause/Resume/Retry controls, and optional notification mirror, processing 4,097 screenshots at 1.62/sec with zero failures across 12,291 stage executions."
         tags: ["systems", "android", "architecture"]
+      - text: "Replaced a third-party OCR wrapper with an in-tree Kotlin JSI module (expo-mlkit-ocr) using coroutines, singleton client reuse, bitmap recycling, and in-memory landscape tiling, reaching 429 ms portrait and 574 ms landscape median OCR entirely on-device."
+        tags: ["mobile", "android", "systems", "kotlin"]
+      - text: "Hardened release APKs via a custom Expo config plugin stripping INTERNET, ACCESS_NETWORK_STATE, Google DataTransport uploaders, and Google Dependency Info signing block, plus R8 minification cutting APK size 15.1% (68.5 MB → 58.1 MB)."
+        tags: ["android", "privacy", "devops"]
       - text: "Crafted an edge-to-edge Material You interface with fluid gesture interactions (pinch-to-zoom, pan, swipe-to-dismiss), FlashList v2, and CI/CD APK release automation via Release Please and GitHub Actions."
         tags: ["frontend", "mobile", "android", "ui", "devops"]
 

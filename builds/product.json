@@ -39,7 +39,7 @@
       "bullets": [
         "Designed a privacy-first lexical search engine using prefix and trigram indexing with query-conditioned reranking, achieving 10 ms median search latency across 4,097 screenshots.",
         "Engineered a crash-resilient, three-stage indexing pipeline that processed 4,097 screenshots at 1.62 screenshots/sec, with zero failures across 12,291 stage executions.",
-        "Replaced a third-party OCR wrapper with an in-tree Kotlin module using in-memory landscape tiling, reaching 429 ms portrait and 574 ms landscape median OCR entirely on-device."
+        "Replaced a third-party OCR wrapper with an in-tree Kotlin JSI module using coroutines and in-memory tiling, reaching 429 ms portrait and 574 ms landscape OCR on-device."
       ]
     },
     {
