@@ -17,7 +17,7 @@
       "end_date": "Sep 2026",
       "bullets": [
         "Built 5 responsive banners in React 19, Vite, and Bootstrap 5, cutting image weight 84% with WebP, gated autoplay, and reduced-motion support.",
-        "Cut CSS bundle 83.8% via PurgeCSS, moved glow animations to the compositor layer, and restored focus indicators.",
+        "Cut CSS bundle 83.8% via PurgeCSS, moved glows to the compositor layer, and fixed focus states.",
         "Built a resizable iframe QA sandbox with reward animations and GitHub Pages CI under strict TS."
       ]
     },
@@ -48,8 +48,8 @@
       "tech_stack": "Next.js 16, Ant Design v6, Ant Design Mobile, TypeScript, Serwist, Leaflet, GraphQL Yoga",
       "bullets": [
         "Built role-matched Ant Design UIs: desktop portal (Sider-to-Drawer, KPI tables) and mobile shell (TabBar, check-in sheet).",
-        "Implemented semantic design-token theming with system-synced light/dark algorithms via ConfigProvider.",
-        "Integrated map perimeters, Haversine geofencing, typed queries, and role-based access across devices."
+        "Implemented semantic light/dark design tokens synced to system preference via ConfigProvider.",
+        "Integrated map perimeters, Haversine geofencing, typed queries, and role-based access."
       ]
     },
     {
