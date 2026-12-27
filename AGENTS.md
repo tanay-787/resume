@@ -11,7 +11,7 @@ Project-specific rules for `resume-engine`.
 ## 2. Tailoring & Honesty Rules
 - **Source of truth:** `data/master.yaml`. Verify project claims against local repos (`../refind`, `../voice-query`, etc.) when unsure.
 - **No overstated shipping claims:** Refind is not shipped on Play Store and Voice Query is in active development—avoid saying "shipped 4+ production-ready" or claiming Play Store / App Store Console publishing.
-- **Project links:** Use `https://tanaygupte.dev/#refind` and `https://tanaygupte.dev/#voice-query`; for other projects use `https://tanaygupte.dev/<projectname>` (e.g., `https://tanaygupte.dev/care-pin`).
+- **Project links:** Use `https://refind.tanaygupte.dev` and `https://tanaygupte.dev/#voice-query`; for other projects use `https://tanaygupte.dev/<projectname>` (e.g., `https://tanaygupte.dev/care-pin`).
 - **UI/design library naming:** Use `Uniwind`, not `HeroUI Native`.
 - **Bullets:** Do not repeat the tech stack already listed beside the project name inside the project bullets.
 - **Dates:** Use real en-dashes (`–`) in JSON date strings (e.g., `Aug 2022 – Apr 2025`), not `--`.

@@ -1,0 +1,106 @@
+{
+  "personal": {
+    "name": "Tanay Gupte",
+    "title": "Full Stack Engineer | TypeScript, React & Node.js",
+    "email": "tanaygupte22@gmail.com",
+    "location": "Dombivli, India",
+    "linkedin": "https://linkedin.com/in/tanay-gupte",
+    "portfolio": "https://tanaygupte.dev",
+    "github": "https://github.com/tanay-787",
+    "phone": ""
+  },
+  "experiences": [
+    {
+      "role": "Independent Software Developer",
+      "company": "",
+      "start_date": "Aug 2024",
+      "end_date": "Present",
+      "bullets": [
+        "Engineered 4+ mobile and web applications across React, Next.js 15, React Native, Node.js, and FastAPI from schema design through automated release.",
+        "Architected crash-resilient local pipelines, typed REST/GraphQL/WebSocket APIs, and PostgreSQL, SQLite, MongoDB, and Cosmos DB data layers.",
+        "Automated CI checks and signed Android APK releases with GitHub Actions, Release Please, and Conventional Commits.",
+        [
+          { "text": "Merged a Gradle fix in " },
+          { "text": "rn-mlkit-ocr #5", "url": "https://github.com/ahmeterenodaci/rn-mlkit-ocr/pull/5" },
+          { "text": " and reported Expo SDK bugs fixed upstream in " },
+          { "text": "media-library permission types", "url": "https://github.com/expo/expo/issues/47162" },
+          { "text": " and " },
+          { "text": "speech pause docs", "url": "https://github.com/expo/expo/issues/42762" },
+          { "text": "." }
+        ]
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Refind",
+      "link": "https://refind.tanaygupte.dev",
+      "tech_stack": "TypeScript, React Native, Expo, Kotlin, ML Kit OCR, SQLite FTS5, Drizzle ORM",
+      "bullets": [
+        "Designed a dual-leg search engine with prefix, trigram, and BM25 reranking, hitting 10 ms median latency and 41% smaller storage across 4,097 screenshots.",
+        "Engineered a crash-resilient 3-stage JobJournal pipeline (OCR → Postprocess → Index FTS5) with lease-locking and single-transaction writes, processing 4,097 screenshots at 1.62/sec with zero failures across 12,291 stage runs.",
+        "Replaced a third-party wrapper with an in-tree native JSI module using coroutines and in-memory landscape tiling, plus zero-network release hardening cutting APK size 15.1% (68.5 MB → 58.1 MB)."
+      ]
+    },
+    {
+      "name": "Voice Query",
+      "link": "https://tanaygupte.dev/#voice-query",
+      "tech_stack": "TypeScript, React Native, Python, FastAPI, Pipecat, WebSockets, Azure AI, Cosmos DB",
+      "bullets": [
+        "Multiplexed 16 kHz Int16 PCM audio and JSON control events (page navigation, transcription, interrupt) over WebSockets for real-time voice document Q&A.",
+        "Built CitationSplitterProcessor to strip page marker tags from speech while dispatching synchronized page-navigation events to the client PDF viewer.",
+        "Resolved iOS AVAudioSession contention with explicit session switching and a 150 ms hardware teardown cooldown for reliable half-duplex turn-taking."
+      ]
+    },
+    {
+      "name": "CarePin",
+      "link": "https://tanaygupte.dev/care-pin",
+      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist, Leaflet",
+      "bullets": [
+        "Built a type-safe API and relational schema with role-based access control separating manager and care worker shift workflows.",
+        "Implemented offline-capable PWA check-in flows using Haversine distance checks and interactive map perimeters for automated geofencing."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Royal College, Dombivli",
+      "graduation_year": "Aug 2022 – Apr 2025"
+    },
+    {
+      "degree": "Full Stack Web & Mobile Development Program",
+      "institution": "UpGrad India",
+      "graduation_year": "Feb 2024 – Oct 2024"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Winner, Frontend UI Development Hackathon",
+      "organization": "UpGrad India",
+      "date": "Sep 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["TypeScript", "JavaScript", "Python", "Kotlin", "SQL"]
+    },
+    {
+      "category": "Frontend & Mobile",
+      "items": ["React", "Next.js 15", "React Native", "Expo", "Tailwind CSS", "Uniwind", "Zustand"]
+    },
+    {
+      "category": "Backend & APIs",
+      "items": ["Node.js", "Express", "FastAPI", "GraphQL Yoga", "REST", "WebSockets", "Auth0", "JWT"]
+    },
+    {
+      "category": "Databases & AI",
+      "items": ["PostgreSQL", "SQLite (FTS5)", "MongoDB", "Cosmos DB", "Prisma", "Drizzle", "Pipecat", "ML Kit"]
+    },
+    {
+      "category": "DevOps & CI",
+      "items": ["Git", "GitHub Actions", "Release Please", "Vercel", "Docker Basics", "Husky", "ESLint"]
+    }
+  ]
+}

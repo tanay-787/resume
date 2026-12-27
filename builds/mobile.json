@@ -1,11 +1,11 @@
 {
   "personal": {
     "name": "Tanay Gupte",
-    "title": "Software Developer | Product-Focused",
+    "title": "Mobile Engineer | React Native, Expo & Kotlin",
     "email": "tanaygupte22@gmail.com",
     "location": "Dombivli, India",
     "linkedin": "https://linkedin.com/in/tanay-gupte",
-    "portfolio": "https://tanaycodes.vercel.app",
+    "portfolio": "https://tanaygupte.dev",
     "github": "https://github.com/tanay-787",
     "phone": ""
   },
@@ -16,42 +16,49 @@
       "start_date": "Aug 2024",
       "end_date": "Present",
       "bullets": [
-        "Independently took 5+ products from identifying a problem through product definition, design, development, iteration, and launch, with 3 applications shipped.",
-        "Built and iterated on AI-driven products including Refind and Voice Query, making product and technical tradeoffs around usability, privacy, latency, and mobile constraints.",
-        "Designed a healthcare workflow product around shift tracking, role-based access, real-time location, and geofencing, translating operational requirements into product workflows.",
-        "Worked across product design and engineering, independently defining user flows, evaluating implementation approaches, and shipping production-ready applications."
+        "Engineered cross-platform Android and iOS apps with React Native (Expo SDK 52–57), custom native modules, offline storage, and gesture-driven UI.",
+        "Optimized on-device performance across Hermes, R8 minification, bitmap lifecycle management, and background service scheduling on real hardware.",
+        "Automated signed single-ABI ARM64 Android APK releases via GitHub Actions, Release Please, and Obtainium with zero-network hardening.",
+        [
+          { "text": "Merged a Gradle fix in " },
+          { "text": "rn-mlkit-ocr #5", "url": "https://github.com/ahmeterenodaci/rn-mlkit-ocr/pull/5" },
+          { "text": " and reported Expo SDK bugs fixed upstream in " },
+          { "text": "media-library permission types", "url": "https://github.com/expo/expo/issues/47162" },
+          { "text": " and " },
+          { "text": "speech pause docs", "url": "https://github.com/expo/expo/issues/42762" },
+          { "text": "." }
+        ]
       ]
     }
   ],
   "projects": [
     {
       "name": "Refind",
-      "link": "https://github.com/tanay-787/refind",
-      "tech_stack": "React Native, Expo, ML-Kit OCR, SQLite, Zustand",
+      "link": "https://refind.tanaygupte.dev",
+      "tech_stack": "React Native, Expo (Android), Kotlin, ML Kit OCR, SQLite FTS5, Zustand, Uniwind, FlashList v2",
       "bullets": [
-        "Identified a gap in screenshot discovery and defined a search experience around how users naturally remember content, rather than filenames or dates.",
-        "Explored and evaluated multiple retrieval approaches, ultimately choosing on-device OCR + fuzzy text search to balance search quality, privacy, and mobile performance.",
-        "Designed and shipped the indexing and retrieval experience, processing 3,000+ screenshots at ~1 job/sec while keeping user data entirely on-device."
+        "Replaced a third-party OCR wrapper with an in-tree native JSI module (expo-mlkit-ocr) using coroutines, singleton client reuse, bitmap recycling, and in-memory landscape tiling, hitting 429 ms portrait and 574 ms landscape median OCR.",
+        "Engineered a crash-resilient 3-stage JobJournal pipeline with lease-locking and foreground-service progress mirroring, indexing 4,097 screenshots at 1.62/sec with zero failures across 12,291 stage runs and 10 ms median search.",
+        "Hardened release APKs via a custom config plugin stripping INTERNET, ACCESS_NETWORK_STATE, Google DataTransport, and DepInfo blocks, plus R8 minification cutting APK size 15.1% (68.5 MB → 58.1 MB) and PSS memory 63%."
       ]
     },
     {
       "name": "Voice Query",
-      "link": "https://tanaycodes.vercel.app/voice-query",
-      "tech_stack": "React Native, Expo, Azure AI, SQLite",
+      "link": "https://tanaygupte.dev/#voice-query",
+      "tech_stack": "React Native, Expo (iOS-first), @expo/ui, WebSockets, Pipecat, FastAPI, Azure AI, SQLite",
       "bullets": [
-        "Identified an opportunity to make document Q&A more natural and designed a voice-first interaction for asking questions and receiving conversational answers.",
-        "Designed the end-to-end product flow across voice input, document retrieval, AI-generated responses, and spoken output.",
-        "Evaluated multiple AI models and providers against response quality, latency, and mobile constraints before integrating the final experience."
+        "Built an iOS-first voice document reader using Expo Dev Client, native SwiftUI controls, Liquid Glass effects, SF Symbols, and synced PDF viewing.",
+        "Resolved AVAudioSession contention between capture and playback with explicit session switching, keepAudioSessionActive, and a 150 ms teardown cooldown for half-duplex turn-taking.",
+        "Multiplexed 16 kHz Int16 PCM audio and JSON citation events in real time so spoken answers drive live page jumps."
       ]
     },
     {
       "name": "CarePin",
-      "link": "https://tanaycodes.vercel.app/care-pin",
-      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB, Auth0, Serwist, Leaflet",
+      "link": "https://tanaygupte.dev/care-pin",
+      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist, Leaflet",
       "bullets": [
-        "Designed and developed a healthcare shift-tracking product around role-based workflows, staff location, and geofencing for field operations.",
-        "Translated operational requirements into role-specific workflows for managers and care workers and implemented them as a full-stack PWA.",
-        "Built interactive location and geofence workflows to support staff visualization and configurable operational boundaries."
+        "Built an offline-capable mobile-first PWA for field care workers featuring one-tap shift check-in with Haversine geofencing and manager roster views.",
+        "Delivered typed GraphQL APIs with Auth0 RBAC and persistent shift logs across mobile and desktop viewports."
       ]
     }
   ],
@@ -59,41 +66,41 @@
     {
       "degree": "Bachelor of Science in Information Technology",
       "institution": "Royal College, Dombivli",
-      "graduation_year": "Aug 2022 -- Apr 2025"
+      "graduation_year": "Aug 2022 – Apr 2025"
     },
     {
-      "degree": "Full Stack Development Bootcamp",
+      "degree": "Full Stack Web & Mobile Development Program",
       "institution": "UpGrad India",
-      "graduation_year": "Feb 2024 -- Oct 2024"
+      "graduation_year": "Feb 2024 – Oct 2024"
     }
   ],
   "achievements": [
     {
       "title": "Winner, Frontend UI Development Hackathon",
-      "organization": "Upgrad India",
+      "organization": "UpGrad India",
       "date": "Sep 2024"
     }
   ],
   "skills": [
     {
-      "category": "Product & Development",
-      "items": ["Product Design", "React Native", "React", "Next.js", "TypeScript", "Node.js"]
+      "category": "Mobile Core",
+      "items": ["React Native", "Expo (SDK 52–57)", "Kotlin (JSI)", "SwiftUI (@expo/ui)", "Android Studio", "Xcode"]
     },
     {
-      "category": "AI / ML",
-      "items": ["Azure AI", "Google Gemini", "MLKit OCR"]
+      "category": "UI & Performance",
+      "items": ["TypeScript", "Uniwind", "Reanimated", "Gesture Handler", "FlashList v2", "Zustand", "Hermes"]
     },
     {
-      "category": "Data",
-      "items": ["SQLite", "PostgreSQL", "MongoDB", "Prisma", "Drizzle"]
+      "category": "Native & Data",
+      "items": ["SQLite (FTS5)", "ML Kit OCR", "Drizzle ORM", "AVAudioSession", "WebSockets", "Expo Modules"]
     },
     {
-      "category": "Backend & Infrastructure",
-      "items": ["GraphQL", "REST APIs", "Auth0", "Firebase", "Vercel", "GitHub Actions"]
+      "category": "Web & Backend",
+      "items": ["React", "Next.js 15", "Node.js", "FastAPI", "GraphQL Yoga", "PostgreSQL", "Auth0", "REST"]
     },
     {
-      "category": "AI DevTools",
-      "items": ["Antigravity CLI", "GH Copilot CLI", "Google Stitch", "Claude Code"]
+      "category": "Release & CI",
+      "items": ["Git", "GitHub Actions", "Release Please", "EAS Build", "R8 / ProGuard", "Obtainium", "Fastlane"]
     }
   ]
 }

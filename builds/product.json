@@ -34,7 +34,7 @@
   "projects": [
     {
       "name": "Refind",
-      "link": "https://tanaygupte.dev/refind",
+      "link": "https://refind.tanaygupte.dev",
       "tech_stack": "React Native, Expo, TypeScript, Kotlin, ML Kit OCR, SQLite FTS5, Drizzle",
       "bullets": [
         "Designed a privacy-first lexical search engine using prefix and trigram indexing with query-conditioned reranking, achieving 10 ms median search latency across 4,097 screenshots.",
@@ -44,7 +44,7 @@
     },
     {
       "name": "VoiceQuery",
-      "link": "https://tanaygupte.dev/voice-query",
+      "link": "https://tanaygupte.dev/#voice-query",
       "tech_stack": "React Native, Expo, Python, FastAPI, Pipecat, WebSockets, Azure AI, SQLite",
       "bullets": [
         "Designed a voice-first PDF companion around verifiable trust by opening documents with a spoken briefing and jumping straight to each cited page.",

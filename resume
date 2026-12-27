@@ -29,6 +29,9 @@ YELLOW = "\033[33m"
 CYAN = "\033[36m"
 GRAY = "\033[90m"
 
+# Role baseline targets published to GitHub Pages (company-tailored builds stay local).
+PUBLIC_SITE_TARGETS = ("product", "frontend", "fullstack", "mobile")
+
 def get_engine_root() -> Path:
     return Path(__file__).resolve().parent
 
@@ -101,7 +104,10 @@ def cmd_compile(args):
         sys.exit(1)
         
     target_arg = getattr(args, "target", None)
-    if target_arg:
+    targets_override = getattr(args, "targets", None)
+    if targets_override is not None:
+        targets = [normalize_target(t) for t in targets_override]
+    elif target_arg:
         targets = [normalize_target(target_arg)]
     else:
         targets = discover_all_targets(root)
@@ -230,72 +236,82 @@ def cmd_new(args):
     print(f"  Compile with:      {CYAN}./resume compile {target}{RESET}")
 
 def cmd_site(args):
-    """Generate dist/ directory for GitHub Pages deployment"""
+    """Generate dist/ directory for GitHub Pages deployment (public role resumes only)"""
     root = get_engine_root()
     dist_dir = root / "dist"
     builds_dir = root / "builds"
-    
-    # 1. Compile all targets
-    print(f"{BOLD}Building all resumes for GitHub Pages...{RESET}")
+
+    # 1. Resolve public role targets (exclude sample & all company-tailored resumes)
+    targets = []
+    missing = []
+    for t in PUBLIC_SITE_TARGETS:
+        if resolve_target_json(root, t).exists():
+            targets.append(t)
+        else:
+            missing.append(t)
+
+    if missing:
+        print(f"{YELLOW}Warning:{RESET} Skipping missing public target(s): {', '.join(missing)}")
+
+    if not targets:
+        print(f"{RED}Error:{RESET} No public resume targets found ({', '.join(PUBLIC_SITE_TARGETS)}).", file=sys.stderr)
+        sys.exit(1)
+
+    # 2. Compile only public role targets
+    print(f"{BOLD}Building public role resumes for GitHub Pages ({', '.join(targets)})...{RESET}")
     setattr(args, "target", None)
+    setattr(args, "targets", targets)
     setattr(args, "exit_on_error", True)
     cmd_compile(args)
-    
-    # 2. Reset dist/
+
+    # 3. Reset dist/
     if dist_dir.exists():
         shutil.rmtree(dist_dir)
     dist_dir.mkdir(parents=True, exist_ok=True)
-    
-    # 3. Copy all PDFs and PNGs
-    targets = discover_all_targets(root)
+
+    # 4. Copy only public role PDFs and PNGs
     roles = []
-    companies = []
-    
     for t in targets:
         src_pdf = builds_dir / f"{t}.pdf"
         src_png = builds_dir / f"{t}.png"
         dest_pdf = dist_dir / f"{t}.pdf"
         dest_png = dist_dir / f"{t}.png"
-        
+
         if src_pdf.exists():
             dest_pdf.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(src_pdf, dest_pdf)
         if src_png.exists():
             dest_png.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(src_png, dest_png)
-            
-        if "/" in t:
-            parts = t.split("/", 1)
-            companies.append({"role": parts[0], "company": parts[1], "route": t})
-        else:
-            roles.append({"role": t, "route": t})
-            
+
+        roles.append({"role": t, "route": t})
+
     # Default: if product.pdf exists, copy as resume.pdf at root
     if (dist_dir / "product.pdf").exists():
         shutil.copy(dist_dir / "product.pdf", dist_dir / "resume.pdf")
     elif roles:
         shutil.copy(dist_dir / f"{roles[0]['role']}.pdf", dist_dir / "resume.pdf")
 
-    # 4. Generate clean Apple-aesthetic index.html
-    html_content = generate_landing_html(root, roles, companies)
+    # 5. Generate clean Apple-aesthetic index.html (roles only)
+    html_content = generate_landing_html(root, roles)
     with open(dist_dir / "index.html", "w") as f:
         f.write(html_content)
-        
+
     # Add .nojekyll so GitHub Pages doesn't ignore anything
     (dist_dir / ".nojekyll").touch()
-    
+
     print(f"\n{GREEN}✓ Site successfully generated in dist/{RESET}")
-    print(f"  Total targets packaged: {len(targets)}")
+    print(f"  Total targets packaged: {len(targets)} ({', '.join(targets)})")
     print(f"  Canonical resume:       dist/resume.pdf")
     print(f"  Directory index:        dist/index.html")
 
-def generate_landing_html(root: Path, roles: list, companies: list) -> str:
+def generate_landing_html(root: Path, roles: list) -> str:
     template_path = root / "site" / "index.html"
     if not template_path.exists():
         raise FileNotFoundError(f"Landing template not found at {template_path}")
-        
+
     template = template_path.read_text(encoding="utf-8")
-    
+
     role_cards = []
     for r in roles:
         role_name = r['role'].capitalize()
@@ -305,25 +321,7 @@ def generate_landing_html(root: Path, roles: list, companies: list) -> str:
       </a>""")
     role_cards_html = "\n".join(role_cards)
 
-    company_section_html = ""
-    if companies:
-        company_cards = []
-        for c in companies:
-            c_name = c['company'].capitalize()
-            r_name = c['role'].capitalize()
-            company_cards.append(f"""      <a href="{c['route']}.pdf" class="card" target="_blank">
-        <div class="card-title">{c_name} <span class="badge">{r_name}</span></div>
-        <div class="card-meta">/{c['route']}.pdf</div>
-      </a>""")
-        cards_str = "\n".join(company_cards)
-        company_section_html = f"""    <div class="section-label">Company Tailored</div>
-    <div class="grid">
-{cards_str}
-    </div>"""
-
-    content = template.replace("<!-- ROLE_CARDS -->", role_cards_html)
-    content = content.replace("<!-- COMPANY_SECTION -->", company_section_html)
-    return content
+    return template.replace("<!-- ROLE_CARDS -->", role_cards_html)
 
 def main():
     parser = argparse.ArgumentParser(

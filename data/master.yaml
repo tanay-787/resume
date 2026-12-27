@@ -31,7 +31,7 @@ experiences:
 projects:
   - id: "refind"
     name: "Refind"
-    link: "https://tanaygupte.dev/#refind"
+    link: "https://refind.tanaygupte.dev"
     tech_stack: "React Native, Expo (SDK 56, Android), Kotlin, ML Kit OCR, SQLite FTS5, Drizzle ORM, Zustand, Uniwind, Release Please"
     category: "Mobile & Systems"
     tags: ["mobile", "android", "react-native", "systems", "ocr", "search"]
