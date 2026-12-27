@@ -53,12 +53,12 @@
       ]
     },
     {
-      "name": "CarePin",
-      "link": "https://tanaygupte.dev/care-pin",
-      "tech_stack": "Next.js 16, Ant Design v6 & Mobile, GraphQL Yoga, Prisma, NeonDB, Auth0",
+      "name": "tanaygupte.dev",
+      "link": "https://tanaygupte.dev",
+      "tech_stack": "Next.js 16, React 19, TypeScript, MDX, GitHub GraphQL API, PostHog",
       "bullets": [
-        "Paired a desktop manager portal with a mobile worker shell following platform-matched guidelines, using adaptive dark and light tokens, Drawer fallbacks, KPI tables, and bottom-sheet check-ins.",
-        "Built typed APIs and database schemas with role-based access and Haversine geofencing to capture verified shift times and locations."
+        "Built a dynamic case-study platform that automates publishing through GitHub lists and remote markdown with hourly revalidation, structured SEO metadata, and custom social previews.",
+        "Instrumented a typed conversion funnel tracking section views, showcase interactions, read depth, and outbound clicks through first-party rewrites to measure how visitors evaluate each project."
       ]
     }
   ],

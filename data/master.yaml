@@ -80,6 +80,21 @@ projects:
       - text: "Resolved AVAudioSession category contention between AVAudioEngine capture and AVPlayer playback via explicit session switching, keepAudioSessionActive, and a 150ms hardware teardown cooldown for half-duplex turn-taking."
         tags: ["ios", "systems", "audio"]
 
+  - id: "tanaygupte-dev"
+    name: "tanaygupte.dev"
+    link: "https://tanaygupte.dev"
+    tech_stack: "Next.js 16, React 19, TypeScript, Tailwind CSS v4, Motion, MDX, GitHub GraphQL API, PostHog"
+    category: "Web & Product Platform"
+    tags: ["frontend", "web", "product", "seo", "analytics", "ui"]
+    summary: "Dynamic case-study platform and portfolio powered by GitHub GraphQL Lists, remote MDX, ISR, SEO structured data, and typed PostHog funnel analytics."
+    bullets:
+      - text: "Cut mockup payload 95.3% from embedded SVGs to WebP, preloaded hero fonts, and deferred below-the-fold media and carousel slides to serve 23 kB gzipped HTML at ~140 ms median edge TTFB."
+        tags: ["frontend", "performance", "web"]
+      - text: "Built a dynamic case-study platform powered by GitHub's GraphQL API and remote MDX, prerendered with Next.js 16 ISR (1-hour revalidation), canonical SEO, JSON-LD structured data, and dynamic OpenGraph images."
+        tags: ["frontend", "web", "seo"]
+      - text: "Instrumented a strictly typed PostHog funnel (section views, showcase interactions, 50%/90% read depth, conversions) routed through first-party Next.js rewrites."
+        tags: ["product", "analytics", "web"]
+
   - id: "care-pin"
     name: "CarePin"
     link: "https://tanaygupte.dev/care-pin"

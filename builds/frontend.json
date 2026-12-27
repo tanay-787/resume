@@ -53,6 +53,16 @@
       ]
     },
     {
+      "name": "tanaygupte.dev",
+      "link": "https://tanaygupte.dev",
+      "tech_stack": "Next.js 16, React 19, TypeScript, Tailwind CSS v4, Motion, MDX, PostHog",
+      "bullets": [
+        "Cut mockup payload 95.3% converting embedded SVGs to WebP, preloaded hero fonts, and deferred below-the-fold media, serving 23 kB gzipped HTML at ~140 ms median TTFB.",
+        "Built a dynamic case-study platform pulling repos from GitHub's GraphQL API and remote markdown with 1-hour ISR, canonical SEO, JSON-LD, and custom OpenGraph images.",
+        "Instrumented a typed analytics funnel tracking section views, interactions, read depth, and conversions through first-party rewrites."
+      ]
+    },
+    {
       "name": "Refind",
       "link": "https://refind.tanaygupte.dev",
       "tech_stack": "React Native, Expo, TypeScript, Uniwind, Zustand, Reanimated, FlashList v2, SQLite FTS5",
@@ -60,15 +70,6 @@
         "Crafted an edge-to-edge Material You interface with fluid pinch-to-zoom, pan, swipe-to-dismiss gestures, and virtualized grid scrolling.",
         "Built responsive instant search with prefix and trigram matching plus query-conditioned reranking, hitting 10 ms median latency across 4,097 screenshots.",
         "Decoupled UI controls, onboarding permission prompts, and top-inset toasts from the 3-stage background indexing pipeline with zero polling."
-      ]
-    },
-    {
-      "name": "Voice Query",
-      "link": "https://tanaygupte.dev/#voice-query",
-      "tech_stack": "React Native, Expo, TypeScript, @expo/ui, WebSockets, FastAPI, Pipecat",
-      "bullets": [
-        "Built an iOS-first voice document reader with real-time listening, processing, and speaking UI states, Liquid Glass effects, and synced PDF viewing.",
-        "Wired live control events alongside 16 kHz audio streaming so spoken citations jump straight to the referenced PDF page."
       ]
     }
   ],
