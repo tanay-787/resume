@@ -11,14 +11,24 @@
   },
   "experiences": [
     {
+      "role": "Frontend Development Intern",
+      "company": "VELOOP Rewards",
+      "start_date": "Aug 2026",
+      "end_date": "Sep 2026",
+      "bullets": [
+        "Built 5 responsive banners in React 19, Vite, and Bootstrap 5, cutting image weight 84% with WebP, gated autoplay, and reduced-motion support.",
+        "Cut CSS bundle 83.8% via PurgeCSS, moved glow animations to the compositor layer, and restored focus indicators.",
+        "Built a resizable iframe QA sandbox with reward animations and GitHub Pages CI under strict TS."
+      ]
+    },
+    {
       "role": "Independent Software Developer",
       "company": "",
       "start_date": "Aug 2024",
       "end_date": "Present",
       "bullets": [
-        "Built 4+ web and cross-platform mobile applications from UI architecture and component state through API integration and automated releases.",
-        "Crafted responsive, accessible interfaces with adaptive dark/light design tokens, virtualized lists, and fluid gesture and motion interactions.",
-        "Authored backend APIs and SQL schemas alongside frontend work to scope, debug, and deliver end-to-end features without handoff friction.",
+        "Built 4+ web and mobile apps across UI architecture, state, APIs, and automated CI/CD releases.",
+        "Crafted responsive UIs with light/dark design tokens, virtualized lists, and gesture interactions.",
         [
           { "text": "Merged a Gradle fix in " },
           { "text": "rn-mlkit-ocr #5", "url": "https://github.com/ahmeterenodaci/rn-mlkit-ocr/pull/5" },
@@ -35,11 +45,11 @@
     {
       "name": "CarePin",
       "link": "https://tanaygupte.dev/care-pin",
-      "tech_stack": "Next.js 15, React, TypeScript, Ant Design v5, Serwist, Leaflet, GraphQL Yoga, Auth0",
+      "tech_stack": "Next.js 16, Ant Design v6, Ant Design Mobile, TypeScript, Serwist, Leaflet, GraphQL Yoga",
       "bullets": [
-        "Built an offline-capable healthcare shift management PWA with role-specific App Router interfaces for managers and mobile care workers.",
-        "Implemented interactive map perimeters and Haversine geofencing for automated shift check-in and real-time attendance verification.",
-        "Integrated typed queries and role-based access to keep shift logs, rosters, and manager views consistent across devices."
+        "Built role-matched Ant Design UIs: desktop portal (Sider-to-Drawer, KPI tables) and mobile shell (TabBar, check-in sheet).",
+        "Implemented semantic design-token theming with system-synced light/dark algorithms via ConfigProvider.",
+        "Integrated map perimeters, Haversine geofencing, typed queries, and role-based access across devices."
       ]
     },
     {
@@ -87,20 +97,12 @@
       "items": ["TypeScript", "JavaScript", "HTML", "CSS", "SQL", "Python", "Kotlin"]
     },
     {
-      "category": "Frontend & UI",
-      "items": ["React", "Next.js 15", "Tailwind CSS", "Uniwind", "Ant Design", "Zustand", "Serwist (PWA)"]
+      "category": "Frontend & Mobile",
+      "items": ["React", "Next.js 16", "React Native", "Expo", "Tailwind CSS", "Uniwind", "Ant Design v6"]
     },
     {
-      "category": "Mobile & Motion",
-      "items": ["React Native", "Expo", "Reanimated", "Gesture Handler", "FlashList v2", "@expo/ui"]
-    },
-    {
-      "category": "APIs & Data",
-      "items": ["REST APIs", "GraphQL Yoga", "WebSockets", "Node.js", "PostgreSQL", "SQLite", "Prisma", "Auth0"]
-    },
-    {
-      "category": "Tooling & CI",
-      "items": ["Git", "GitHub Actions", "Release Please", "Vercel", "ESLint", "Husky", "Commitlint"]
+      "category": "Backend & Tooling",
+      "items": ["Node.js", "GraphQL", "REST", "WebSockets", "PostgreSQL", "SQLite", "Auth0", "GitHub Actions"]
     }
   ]
 }

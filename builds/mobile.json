@@ -55,10 +55,10 @@
     {
       "name": "CarePin",
       "link": "https://tanaygupte.dev/care-pin",
-      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist, Leaflet",
+      "tech_stack": "Next.js 16, Ant Design Mobile & v6, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Leaflet",
       "bullets": [
-        "Built an offline-capable mobile-first PWA for field care workers featuring one-tap shift check-in with Haversine geofencing and manager roster views.",
-        "Delivered typed GraphQL APIs with Auth0 RBAC and persistent shift logs across mobile and desktop viewports."
+        "Designed an offline-capable mobile worker shell with safe-area TabBar navigation and bottom-sheet check-in notes backed by Haversine geofencing.",
+        "Paired it with a responsive desktop manager portal using semantic light/dark design tokens, KPI tables, and role-based access."
       ]
     }
   ],
@@ -96,7 +96,7 @@
     },
     {
       "category": "Web & Backend",
-      "items": ["React", "Next.js 15", "Node.js", "FastAPI", "GraphQL Yoga", "PostgreSQL", "Auth0", "REST"]
+      "items": ["React", "Next.js 16", "Node.js", "FastAPI", "GraphQL Yoga", "PostgreSQL", "Auth0", "REST"]
     },
     {
       "category": "Release & CI",

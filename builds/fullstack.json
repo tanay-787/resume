@@ -16,7 +16,7 @@
       "start_date": "Aug 2024",
       "end_date": "Present",
       "bullets": [
-        "Engineered 4+ mobile and web applications across React, Next.js 15, React Native, Node.js, and FastAPI from schema design through automated release.",
+        "Engineered 4+ mobile and web applications across React, Next.js 16, React Native, Node.js, and FastAPI from schema design through automated release.",
         "Architected crash-resilient local pipelines, typed REST/GraphQL/WebSocket APIs, and PostgreSQL, SQLite, MongoDB, and Cosmos DB data layers.",
         "Automated CI checks and signed Android APK releases with GitHub Actions, Release Please, and Conventional Commits.",
         [
@@ -55,10 +55,10 @@
     {
       "name": "CarePin",
       "link": "https://tanaygupte.dev/care-pin",
-      "tech_stack": "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist, Leaflet",
+      "tech_stack": "Next.js 16, Ant Design v6 & Mobile, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Leaflet",
       "bullets": [
         "Built a type-safe API and relational schema with role-based access control separating manager and care worker shift workflows.",
-        "Implemented offline-capable PWA check-in flows using Haversine distance checks and interactive map perimeters for automated geofencing."
+        "Paired a responsive desktop manager portal (KPI tables, Drawer nav, dark/light tokens) with a mobile worker shell featuring geofenced bottom-sheet check-ins."
       ]
     }
   ],
@@ -88,7 +88,7 @@
     },
     {
       "category": "Frontend & Mobile",
-      "items": ["React", "Next.js 15", "React Native", "Expo", "Tailwind CSS", "Uniwind", "Zustand"]
+      "items": ["React", "Next.js 16", "React Native", "Expo", "Tailwind CSS", "Uniwind", "Zustand"]
     },
     {
       "category": "Backend & APIs",

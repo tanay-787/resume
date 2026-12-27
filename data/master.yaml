@@ -9,6 +9,21 @@ personal:
   phone: ""
 
 experiences:
+  - id: "veloop-rewards"
+    role: "Frontend Development Intern"
+    company: "VELOOP Rewards"
+    location: "Remote"
+    start_date: "Aug 2026"
+    end_date: "Sep 2026"
+    tags: ["frontend", "web", "ui", "internship"]
+    bullets:
+      - text: "Built 5 responsive promotional banners (Leaderboard, Watch Ad, Contact Us, Follow & Earn, Daily Bonus) using React 19, TypeScript, Vite, Bootstrap 5, and CSS Modules, cutting image weight 84% with WebP posters, MP4/WebM loops, and prefers-reduced-motion support."
+        tags: ["frontend", "ui", "web", "performance"]
+      - text: "Cut CSS bundle 83.8% via PurgeCSS, moved glow animations to the compositor layer, enabled TypeScript strict mode, and restored keyboard focus-visible indicators."
+        tags: ["frontend", "performance", "a11y"]
+      - text: "Built a resizable iframe viewport sandbox for multi-breakpoint QA alongside a reward confetti animation flow and automated GitHub Pages deployment."
+        tags: ["frontend", "web", "devtools"]
+
   - id: "independent-dev"
     role: "Independent Software Developer"
     company: "Self-Employed"
@@ -17,7 +32,7 @@ experiences:
     end_date: "Present"
     tags: ["mobile", "fullstack", "react-native", "backend", "ai"]
     bullets:
-      - text: "Engineered 4+ cross-platform mobile and web applications using React Native (Expo SDK 52-57), Next.js 15, and Node.js across architecture, testing, and release workflows."
+      - text: "Engineered 4+ cross-platform mobile and web applications using React Native (Expo SDK 52-57), Next.js 16, and Node.js across architecture, testing, and release workflows."
         tags: ["mobile", "fullstack"]
       - text: "Architected a crash-resilient 3-stage background DAG pipeline processing 4,097 screenshots at 1.62 screenshots/sec (429 ms portrait / 574 ms landscape p50 OCR) using Kotlin JSI coroutines, ML Kit OCR, and SQLite FTS5 with zero stage failures."
         tags: ["mobile", "systems", "react-native"]
@@ -68,12 +83,14 @@ projects:
   - id: "care-pin"
     name: "CarePin"
     link: "https://tanaygupte.dev/care-pin"
-    tech_stack: "Next.js 15, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist (PWA)"
+    tech_stack: "Next.js 16, Ant Design v6, Ant Design Mobile, GraphQL Yoga, Prisma, NeonDB Postgres, Auth0, Serwist (PWA)"
     category: "Full Stack Web"
-    tags: ["fullstack", "backend", "web", "pwa"]
+    tags: ["fullstack", "backend", "web", "pwa", "ui"]
     summary: "Healthcare worker shift tracking PWA with geofenced clock-in/out and role-based access."
     bullets:
-      - text: "Engineered a role-based healthcare shift management PWA with Next.js 15 App Router, Ant Design v5, and Serwist service workers for offline-capable shift workflows."
+      - text: "Applied Ant Design guidelines across two role-matched interfaces: a desktop manager portal (Sider-to-Drawer responsive shell, Statistic KPIs, Table, semantic ConfigProvider dark/light tokens) and a mobile worker shell (safe-area TabBar, bottom-sheet Popup clock-in notes)."
+        tags: ["frontend", "ui", "mobile"]
+      - text: "Engineered a role-based healthcare shift management PWA with offline-capable Serwist service workers and live shift correction workflows."
         tags: ["fullstack", "frontend", "web"]
       - text: "Constructed a type-safe GraphQL Yoga API backed by Prisma ORM and serverless NeonDB PostgreSQL, integrating Auth0 RBAC for secure manager and care worker segregation."
         tags: ["backend", "graphql", "database"]
@@ -127,7 +144,7 @@ skills:
     items: ["React Native", "Expo (SDK 52-54)", "EAS Build/Submit", "Kotlin (Expo Modules / JSI)", "Android Studio", "Metro"]
     tags: ["mobile"]
   - category: "Frontend & Web"
-    items: ["React", "Next.js 15", "TypeScript", "JavaScript (ESNext)", "Tailwind CSS", "Uniwind", "Ant Design"]
+    items: ["React", "Next.js 16", "TypeScript", "JavaScript (ESNext)", "Tailwind CSS", "Uniwind", "Ant Design v6"]
     tags: ["frontend", "web"]
   - category: "Backend & APIs"
     items: ["Node.js", "Express", "GraphQL Yoga", "RESTful APIs", "Prisma ORM", "Drizzle"]
