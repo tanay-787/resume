@@ -1,6 +1,6 @@
 personal:
   name: "Tanay Gupte"
-  title: "React Native & Full Stack Engineer"
+  title: "Mobile-First Product Engineer"
   email: "tanaygupte22@gmail.com"
   location: "Dombivli, India"
   github: "https://github.com/tanay-787"
@@ -156,7 +156,7 @@ achievements:
 
 skills:
   - category: "Mobile Development"
-    items: ["React Native", "Expo (SDK 52-54)", "EAS Build/Submit", "Kotlin (Expo Modules / JSI)", "Android Studio", "Metro"]
+    items: ["React Native", "Expo (SDK 52–57)", "EAS Build/Submit", "Kotlin (Expo Modules / JSI)", "Android Studio", "Metro"]
     tags: ["mobile"]
   - category: "Frontend & Web"
     items: ["React", "Next.js 16", "TypeScript", "JavaScript (ESNext)", "Tailwind CSS", "Uniwind", "Ant Design v6"]

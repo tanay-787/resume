@@ -30,7 +30,8 @@ CYAN = "\033[36m"
 GRAY = "\033[90m"
 
 # Role baseline targets published to GitHub Pages (company-tailored builds stay local).
-PUBLIC_SITE_TARGETS = ("product", "frontend", "fullstack", "mobile")
+PUBLIC_SITE_TARGETS = ("mobile", "product", "frontend", "fullstack")
+PRIMARY_SITE_TARGETS = ("mobile", "product")
 
 def get_engine_root() -> Path:
     return Path(__file__).resolve().parent
@@ -286,9 +287,9 @@ def cmd_site(args):
 
         roles.append({"role": t, "route": t})
 
-    # Default: if product.pdf exists, copy as resume.pdf at root
-    if (dist_dir / "product.pdf").exists():
-        shutil.copy(dist_dir / "product.pdf", dist_dir / "resume.pdf")
+    # Default: if mobile.pdf exists, copy as resume.pdf at root
+    if (dist_dir / "mobile.pdf").exists():
+        shutil.copy(dist_dir / "mobile.pdf", dist_dir / "resume.pdf")
     elif roles:
         shutil.copy(dist_dir / f"{roles[0]['role']}.pdf", dist_dir / "resume.pdf")
 
@@ -312,16 +313,24 @@ def generate_landing_html(root: Path, roles: list) -> str:
 
     template = template_path.read_text(encoding="utf-8")
 
-    role_cards = []
-    for r in roles:
-        role_name = r['role'].capitalize()
-        role_cards.append(f"""      <a href="{r['route']}.pdf" class="card" target="_blank">
-        <div class="card-title">{role_name}</div>
+    def render_card(r: dict) -> str:
+        role_name = r["role"].capitalize()
+        badge = '<span class="badge">Default</span>' if r["role"] == "mobile" else ""
+        return f"""      <a href="{r['route']}.pdf" class="card" target="_blank">
+        <div class="card-title">{role_name}{badge}</div>
         <div class="card-meta">/{r['route']}.pdf</div>
-      </a>""")
-    role_cards_html = "\n".join(role_cards)
+      </a>"""
 
-    return template.replace("<!-- ROLE_CARDS -->", role_cards_html)
+    primary_cards_html = "\n".join(
+        render_card(r) for r in roles if r["role"] in PRIMARY_SITE_TARGETS
+    )
+    secondary_cards_html = "\n".join(
+        render_card(r) for r in roles if r["role"] not in PRIMARY_SITE_TARGETS
+    )
+
+    return template.replace("<!-- PRIMARY_CARDS -->", primary_cards_html).replace(
+        "<!-- SECONDARY_CARDS -->", secondary_cards_html
+    )
 
 def main():
     parser = argparse.ArgumentParser(

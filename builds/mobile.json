@@ -11,21 +11,31 @@
   },
   "experiences": [
     {
+      "role": "Frontend Development Intern",
+      "company": "VELOOP Rewards",
+      "start_date": "Aug 2026",
+      "end_date": "Sep 2026",
+      "bullets": [
+        "Built 5 responsive banners (React 19, Vite); cut image weight 84% with WebP and reduced-motion.",
+        "Cut CSS 83.8% (PurgeCSS), enabled strict TS, and shipped an iframe QA sandbox with Pages CI."
+      ]
+    },
+    {
       "role": "Independent Software Developer",
       "company": "",
       "start_date": "Aug 2024",
       "end_date": "Present",
       "bullets": [
-        "Engineered cross-platform Android and iOS apps with React Native (Expo SDK 52–57), custom native modules, offline storage, and gesture-driven UI.",
-        "Optimized on-device performance across Hermes, R8 minification, bitmap lifecycle management, and background service scheduling on real hardware.",
-        "Automated signed single-ABI ARM64 Android APK releases via GitHub Actions, Release Please, and Obtainium with zero-network hardening.",
+        "Built Android/iOS apps with React Native (Expo SDK 52–57), native modules, and gestures.",
+        "Tuned Hermes, R8 minification, bitmap lifecycles, and background scheduling on real hardware.",
+        "Automated signed ARM64 APK releases via GitHub Actions, Release Please, and Obtainium.",
         [
           { "text": "Merged a Gradle fix in " },
           { "text": "rn-mlkit-ocr #5", "url": "https://github.com/ahmeterenodaci/rn-mlkit-ocr/pull/5" },
-          { "text": " and reported Expo SDK bugs fixed upstream in " },
-          { "text": "media-library permission types", "url": "https://github.com/expo/expo/issues/47162" },
+          { "text": " and reported Expo bugs fixed in " },
+          { "text": "media-library types", "url": "https://github.com/expo/expo/issues/47162" },
           { "text": " and " },
-          { "text": "speech pause docs", "url": "https://github.com/expo/expo/issues/42762" },
+          { "text": "speech docs", "url": "https://github.com/expo/expo/issues/42762" },
           { "text": "." }
         ]
       ]
@@ -37,9 +47,9 @@
       "link": "https://refind.tanaygupte.dev",
       "tech_stack": "React Native, Expo (Android), Kotlin, ML Kit OCR, SQLite FTS5, Zustand, Uniwind, FlashList v2",
       "bullets": [
-        "Replaced a third-party OCR wrapper with an in-tree native JSI module (expo-mlkit-ocr) using coroutines, singleton client reuse, bitmap recycling, and in-memory landscape tiling, hitting 429 ms portrait and 574 ms landscape median OCR.",
-        "Engineered a crash-resilient 3-stage JobJournal pipeline with lease-locking and foreground-service progress mirroring, indexing 4,097 screenshots at 1.62/sec with zero failures across 12,291 stage runs and 10 ms median search.",
-        "Hardened release APKs via a custom config plugin stripping INTERNET, ACCESS_NETWORK_STATE, Google DataTransport, and DepInfo blocks, plus R8 minification cutting APK size 15.1% (68.5 MB → 58.1 MB) and PSS memory 63%."
+        "Replaced a third-party OCR wrapper with an in-tree JSI module using coroutines, singleton client reuse, bitmap recycling, and landscape tiling (429 ms portrait / 574 ms landscape median).",
+        "Engineered a crash-resilient 3-stage JobJournal pipeline with lease-locking and progress mirroring, indexing 4,097 screenshots (1.62/s, 0 failures across 12,291 runs) with 10 ms median search.",
+        "Hardened release APKs stripping network permissions, DataTransport, and DepInfo blocks, plus R8 minification cutting APK size 15.1% (68.5 → 58.1 MB) and PSS memory 63%."
       ]
     },
     {
@@ -48,8 +58,8 @@
       "tech_stack": "React Native, Expo (iOS-first), @expo/ui, WebSockets, Pipecat, FastAPI, Azure AI, SQLite",
       "bullets": [
         "Built an iOS-first voice document reader using Expo Dev Client, native SwiftUI controls, Liquid Glass effects, SF Symbols, and synced PDF viewing.",
-        "Resolved AVAudioSession contention between capture and playback with explicit session switching, keepAudioSessionActive, and a 150 ms teardown cooldown for half-duplex turn-taking.",
-        "Multiplexed 16 kHz Int16 PCM audio and JSON citation events in real time so spoken answers drive live page jumps."
+        "Resolved AVAudioSession contention with explicit session switching, keepAudioSessionActive, and a 150 ms teardown cooldown for half-duplex turn-taking.",
+        "Multiplexed 16 kHz Int16 PCM audio and JSON citations so spoken answers drive live page jumps."
       ]
     },
     {

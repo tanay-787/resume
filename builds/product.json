@@ -1,7 +1,7 @@
 {
   "personal": {
     "name": "Tanay Gupte",
-    "title": "Product Engineer",
+    "title": "Mobile-First Product Engineer",
     "email": "tanaygupte22@gmail.com",
     "location": "Dombivli, India",
     "linkedin": "https://linkedin.com/in/tanay-gupte",
@@ -11,21 +11,31 @@
   },
   "experiences": [
     {
+      "role": "Frontend Development Intern",
+      "company": "VELOOP Rewards",
+      "start_date": "Aug 2026",
+      "end_date": "Sep 2026",
+      "bullets": [
+        "Built 5 responsive banners (React 19, Vite); cut image weight 84% with WebP and reduced-motion.",
+        "Cut CSS 83.8% (PurgeCSS), enabled strict TS, and shipped an iframe QA sandbox with Pages CI."
+      ]
+    },
+    {
       "role": "Independent Software Developer",
       "company": "",
       "start_date": "Aug 2024",
       "end_date": "Present",
       "bullets": [
-        "Owned 4+ mobile and web products from scoping through UI, backend, and release using React Native, Expo, Next.js, and FastAPI.",
-        "Shipped under tight deadlines including a winning 48-hour hackathon app and 1-week builds by cutting non-core features early.",
-        "Automated Android APK releases with GitHub Actions, Release Please, and Obtainium while favoring local-first stacks where cloud was unnecessary.",
+        "Owned 4+ mobile/web products end-to-end across React Native, Next.js, and FastAPI.",
+        "Shipped under tight deadlines (48h hackathon win, 1-week builds) by cutting non-core scope.",
+        "Automated Android APK releases via GitHub Actions, Release Please, and local-first design.",
         [
           { "text": "Merged a Gradle fix in " },
           { "text": "rn-mlkit-ocr #5", "url": "https://github.com/ahmeterenodaci/rn-mlkit-ocr/pull/5" },
-          { "text": " and reported Expo SDK bugs fixed upstream in " },
-          { "text": "media-library permission types", "url": "https://github.com/expo/expo/issues/47162" },
+          { "text": " and reported Expo bugs fixed in " },
+          { "text": "media-library types", "url": "https://github.com/expo/expo/issues/47162" },
           { "text": " and " },
-          { "text": "speech pause docs", "url": "https://github.com/expo/expo/issues/42762" },
+          { "text": "speech docs", "url": "https://github.com/expo/expo/issues/42762" },
           { "text": "." }
         ]
       ]
@@ -37,9 +47,9 @@
       "link": "https://refind.tanaygupte.dev",
       "tech_stack": "React Native, Expo, TypeScript, Kotlin, ML Kit OCR, SQLite FTS5, Drizzle",
       "bullets": [
-        "Designed a privacy-first lexical search engine using prefix and trigram indexing with query-conditioned reranking, achieving 10 ms median search latency across 4,097 screenshots.",
-        "Engineered a crash-resilient, three-stage indexing pipeline that processed 4,097 screenshots at 1.62 screenshots/sec, with zero failures across 12,291 stage executions.",
-        "Replaced a third-party OCR wrapper with an in-tree Kotlin JSI module using coroutines and in-memory tiling, reaching 429 ms portrait and 574 ms landscape OCR on-device."
+        "Designed a privacy-first lexical search engine using prefix and trigram indexing with query-conditioned reranking, hitting 10 ms median latency and 41% smaller DB across 4,097 screenshots.",
+        "Engineered a crash-resilient 3-stage indexing pipeline processing 4,097 screenshots at 1.62/s with zero failures across 12,291 stage executions.",
+        "Replaced a third-party OCR wrapper with an in-tree JSI module using coroutines and in-memory tiling, reaching 429 ms portrait and 574 ms landscape OCR on-device."
       ]
     },
     {
@@ -48,7 +58,7 @@
       "tech_stack": "React Native, Expo, Python, FastAPI, Pipecat, WebSockets, Azure AI, SQLite",
       "bullets": [
         "Designed a voice-first PDF companion around verifiable trust by opening documents with a spoken briefing and jumping straight to each cited page.",
-        "Built CitationSplitterProcessor to strip page marker tags from speech while sending navigation events alongside 16 kHz PCM audio over WebSockets.",
+        "Built CitationSplitterProcessor to strip page marker tags from speech while sending navigation events alongside 16 kHz PCM audio over duplex streams.",
         "Eliminated iOS AVAudioSession contention and echo loops by enforcing half-duplex turn boundaries with a 150 ms hardware teardown cooldown."
       ]
     },
@@ -57,8 +67,8 @@
       "link": "https://tanaygupte.dev",
       "tech_stack": "Next.js 16, React 19, TypeScript, MDX, GitHub GraphQL API, PostHog",
       "bullets": [
-        "Built a dynamic case-study platform that automates publishing through GitHub lists and remote markdown with hourly revalidation, structured SEO metadata, and custom social previews.",
-        "Instrumented a typed conversion funnel tracking section views, showcase interactions, read depth, and outbound clicks through first-party rewrites to measure how visitors evaluate each project."
+        "Cut mockup payload 95.3% from embedded SVGs to WebP, serving 23 kB gzipped HTML at ~140 ms median edge TTFB with 1-hour ISR, SEO metadata, and custom social previews.",
+        "Instrumented a typed conversion funnel tracking section views, showcase interactions, read depth, and outbound clicks through first-party rewrites to evaluate project engagement."
       ]
     }
   ],
